@@ -294,13 +294,20 @@ textarea{min-height:84px;resize:vertical}
 @keyframes chip{to{opacity:1;transform:none}}
 .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:16px;color:#1a1206;background:linear-gradient(135deg,var(--gold2),var(--gold3))}
 .chip .plus{color:var(--gold);font-size:14px}
+.chip{padding:8px 14px 8px 8px}
+.avs{display:inline-flex}
+.avs .av{width:42px;height:42px;font-size:20px;border:2px solid #140f08;animation:avPop .5s cubic-bezier(.2,1.6,.4,1) both}
+.avs .av+.av{margin-left:-10px}
+.avs .av.more{background:#2a2014;color:var(--gold2);font-family:Barlow,sans-serif;font-weight:700;font-size:15px}
+@keyframes avPop{from{transform:scale(0) rotate(-30deg)}}
+.chip:not(.maybe) .plus{display:none}
 .chip.maybe{border-style:dashed;opacity:.85}.chip.maybe .av{background:linear-gradient(135deg,#6b5a40,#2a2014);color:var(--gold2)}
 .none{color:var(--muted);text-align:center}
 </style>
 <section class="band wall" id="wie">
   <div class="wrap">
     <h2 class="reveal"><span class="gold">Wie komt er?</span></h2>
-    <p class="sub reveal">Wie er al bij zijn. De lijst wordt vanzelf bijgewerkt.</p>
+    <p class="sub reveal">Iedere bol is een gast. De lijst wordt vanzelf bijgewerkt.</p>
     <div class="meter reveal"><b class="gold" id="bigCount">0</b><small id="bigLabel">gasten bevestigd</small></div>
     <div class="chips" id="chips"></div>
   </div>
@@ -403,7 +410,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px;bor
 .pc .av{width:64px;height:64px;font-size:30px;margin:0 auto 10px;animation:pulseAv 2.6s ease-in-out infinite}
 @keyframes pulseAv{50%{box-shadow:0 0 0 10px rgba(231,184,90,.12),0 0 30px rgba(231,184,90,.4)}}
 .pc b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:28px;color:var(--gold2)}
-.pc .tel{display:block;font-size:20px;font-weight:600;margin:4px 0 14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pc .tel{display:block;font-size:19px;font-weight:600;margin:2px 0 14px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pc .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .pc .acts .btn{padding:12px 18px;min-height:46px;font-size:15px}
 @media(max-width:560px){.people-c{grid-template-columns:1fr}}
@@ -413,9 +420,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px;bor
     <h2 class="reveal"><span class="gold">Vragen?</span></h2>
     <p class="sub reveal">Bel of app gerust.</p>
     <div class="people-c reveal">
-      <div class="pc"><span class="av">F</span><span class="tel">06 30 57 67 36</span>
+      <div class="pc"><span class="av">F</span><b>Felix</b><span class="tel">06 30 57 67 36</span>
         <div class="acts"><a class="btn" href="https://wa.me/31630576736">WhatsApp</a><a class="btn ghost" href="tel:+31630576736">Bellen</a></div></div>
-      <div class="pc"><span class="av">Y</span><span class="tel">06 45 54 55 11</span>
+      <div class="pc"><span class="av">Y</span><b>Yassine</b><span class="tel">06 45 54 55 11</span>
         <div class="acts"><a class="btn" href="https://wa.me/31645545511">WhatsApp</a><a class="btn ghost" href="tel:+31645545511">Bellen</a></div></div>
     </div>
   </div>
@@ -625,7 +632,7 @@ async function api(action, payload){
     if (action === "stats") {
       const yes = all.filter(r => r.status === "ja"), bring = {};
       all.filter(r => r.status !== "nee").forEach(r => arr(r.bring).forEach(b => bring[b] = (bring[b] || 0) + 1));
-      return {ok:true, people: yes.reduce((a,r) => a + r.count, 0), bring, guests: all.filter(r => r.status !== "nee").map(r => ({name:r.name, count:r.count, status:r.status, extra:r.extra || []}))};
+      return {ok:true, people: yes.reduce((a,r) => a + r.count, 0), bring, guests: all.filter(r => r.status !== "nee").map(r => ({i:String(r.name).trim().charAt(0).toUpperCase(), x:arr(r.extra).map(e => String(e).trim().charAt(0).toUpperCase()), count:r.count, status:r.status}))};
     }
     if (action === "list") return payload.pin === "demo" ? {ok:true, rows: all} : {ok:false, error:"Verkeerde pincode (in demo-modus: demo)"};
     if (action === "ratio") return payload.pin === "demo" ? {ok:true, ...ratioCount(all)} : {ok:false, error:"Verkeerde pincode (in demo-modus: demo)"};
@@ -653,9 +660,11 @@ async function loadGuests(){
     const key = JSON.stringify(guests);
     if (key === shown) return; shown = key;
     $("chips").innerHTML = guests.length ? guests.map((g,i) => {
-      const n = String(g.name || "").trim(), ex = arr(g.extra);
-      const extra = ex.length ? ` <span class="plus">+ ${ex.map(esc).join(", ")}</span>` : Number(g.count) > 1 ? ` <span class="plus">+${esc(Number(g.count)-1)}</span>` : "";
-      return `<span class="chip ${g.status === "misschien" ? "maybe" : ""}" style="animation-delay:${(i*0.07).toFixed(2)}s" title="${g.status === "misschien" ? "misschien" : "komt"}"><span class="av">${esc(n.charAt(0).toUpperCase())}</span>${esc(n)}${extra}${g.status === "misschien" ? ' <span class="plus">(misschien)</span>' : ""}</span>`;
+      const ini = x => String(x || "").trim().charAt(0).toUpperCase() || "?";
+      const me1 = g.i || ini(g.name), ex = (g.x || arr(g.extra).map(ini));
+      const more = Math.max(0, Number(g.count || 1) - 1 - ex.length);
+      const avs = [me1, ...ex].map((c, k) => `<span class="av" style="animation-delay:${(i*0.07 + k*0.08).toFixed(2)}s">${esc(c)}</span>`).join("") + (more ? `<span class="av more">+${esc(more)}</span>` : "");
+      return `<span class="chip ${g.status === "misschien" ? "maybe" : ""}" style="animation-delay:${(i*0.07).toFixed(2)}s"><span class="avs">${avs}</span>${g.status === "misschien" ? '<span class="plus">misschien</span>' : ""}</span>`;
     }).join("") : `<p class="none">Nog niemand. Wees de eerste! 🥂</p>`;
   } catch(e){}
 }

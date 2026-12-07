@@ -26,7 +26,9 @@ function doGet(e) {
     const people = all.filter(r => r.status === "ja").reduce((a, r) => a + (r.count || 0), 0);
     const bring = {};
     all.forEach(r => (r.bring || []).forEach(b => bring[b] = (bring[b] || 0) + 1));
-    const guests = all.map(r => ({ name: r.name, count: r.count, status: r.status, extra: r.extra || [] }));
+    // alleen beginletters, geen volledige namen
+    const ini = x => String(x || "").trim().charAt(0).toUpperCase();
+    const guests = all.map(r => ({ i: ini(r.name), x: (r.extra || []).map(ini), count: r.count, status: r.status }));
     return json_({ ok: true, people, bring, guests });
   }
   if (action === "list") {
