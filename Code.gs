@@ -37,7 +37,8 @@ function doGet(e) {
     return json_({ ok: true, rows: rows_().map(r => { const c = Object.assign({}, r); delete c.gender; delete c.extraGender; return c; }) });
   }
   if (action === "ratio") {
-    if (String(e.parameter.pin || "") !== RATIO_PIN) return json_({ ok: false, error: "Verkeerde pincode." });
+    const rp = String(e.parameter.pin || "");
+    if (rp !== RATIO_PIN && rp !== HOST_PIN) return json_({ ok: false, error: "Verkeerde pincode." });
     const c = { ja: { m: 0, v: 0, o: 0 }, misschien: { m: 0, v: 0, o: 0 } };
     rows_().forEach(r => {
       if (!c[r.status]) return;

@@ -457,10 +457,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
       <p class="label" id="reportSub"></p>
       <div class="report" id="report" style="margin-top:16px"></div>
     </div>
-      <div id="ratioSec" style="margin-top:72px;padding-top:40px;border-top:1px solid var(--line)">
+      <div id="ratioSec" class="hidden" style="margin-top:72px;padding-top:40px;border-top:1px solid var(--line)">
         <h3 class="ph3" style="margin-top:0">Man <em style="font-style:italic;color:var(--champ)">&amp;</em> vrouw</h3>
-        <p class="label">Aparte pincode, alleen voor jou.</p>
-        <form class="login" id="rLogin"><input id="rPin" inputmode="numeric" autocomplete="off" placeholder="Pincode" aria-label="Pincode"><button class="btn" type="submit">Open</button></form>
+        <p class="label" id="rLabel">Verdeling van alle gasten, meegenomen gasten inbegrepen.</p>
+        <form class="login hidden" id="rLogin"><input id="rPin" inputmode="numeric" autocomplete="off" placeholder="Pincode" aria-label="Pincode"><button class="btn" type="submit">Open</button></form>
     <p class="perr" id="rErr"></p>
     <div id="rDash" class="hidden" style="margin-top:32px">
       <div class="tools"><button class="tab" data-r="ja" aria-pressed="true">Zeker</button><button class="tab" data-r="alle" aria-pressed="false">Zeker + misschien</button><button class="btn ghost" type="button" id="rRefresh">Vernieuwen</button></div>
@@ -894,6 +894,7 @@ async function loadList(){
     if (!r.ok) { $("pinErr").textContent = "Verkeerde pincode."; shake($("loginForm")); $("dash").classList.add("hidden"); $("loginForm").classList.remove("hidden"); return; }
     rows = r.rows || []; store.set("rsvp_pin", pin);
     $("loginForm").classList.add("hidden"); $("dash").classList.remove("hidden"); render();
+    if (!rData || rPin !== pin) { rPin = pin; loadRatio(); }
   } catch(e) { $("pinErr").textContent = "Kon de lijst niet laden."; }
 }
 $("loginForm").addEventListener("submit", e => { e.preventDefault(); pin = $("pin").value.trim(); loadList(); });
@@ -926,9 +927,9 @@ async function loadRatio(){
   $("rErr").textContent = "";
   try {
     const r = await api("ratio", {pin: rPin});
-    if (!r.ok) { $("rErr").textContent = "Verkeerde pincode."; shake($("rLogin")); return; }
-    rData = r; store.set("rsvp_rpin", rPin);
-    $("rLogin").classList.add("hidden"); $("rDash").classList.remove("hidden"); renderRatio();
+    if (!r.ok) { if (!$("rLogin").classList.contains("hidden")) { $("rErr").textContent = "Verkeerde pincode."; shake($("rLogin")); } return; }
+    rData = r;
+    $("ratioSec").classList.remove("hidden"); $("rLogin").classList.add("hidden"); $("rDash").classList.remove("hidden"); renderRatio();
   } catch(e) { $("rErr").textContent = "Kon de gegevens niet laden."; }
 }
 $("rLogin").addEventListener("submit", e => { e.preventDefault(); rPin = $("rPin").value.trim(); loadRatio(); });
@@ -942,8 +943,7 @@ function route(){
   document.body.style.overflow = isHost ? "hidden" : "";
   if (isHost) {
     const s = store.get("rsvp_pin"); if (s && !rows.length) { pin = s; loadList(); } else if (!isRatio) setTimeout(() => $("pin").focus(), 300);
-    const sr = store.get("rsvp_rpin"); if (sr && !rData) { rPin = sr; loadRatio(); }
-    if (isRatio) setTimeout(() => { $("ratioSec").scrollIntoView({behavior:"smooth"}); if (!rData) $("rPin").focus({preventScroll:true}); }, 350);
+    if (isRatio) setTimeout(() => $("ratioSec").scrollIntoView({behavior:"smooth"}), 600);
   }
 }
 addEventListener("hashchange", route);
