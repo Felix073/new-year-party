@@ -177,6 +177,7 @@ h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(40px,6vw,60px);l
 .field{margin:0 0 20px}
 .field>label,.legend{display:block;font-weight:600;margin:0 0 8px;font-size:17px}
 input[type=text],textarea{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:#0b0805;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;min-height:50px;transition:border-color .2s,box-shadow .2s}
+input[type=text]:disabled{opacity:.45}
 input[type=text]:focus,textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 4px rgba(231,184,90,.15),0 0 24px rgba(231,184,90,.2)}
 textarea{min-height:84px;resize:vertical}
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -382,6 +383,33 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px;bor
   </div>
 </section>
 
+<!-- ============ VRAGEN ============ -->
+<style>
+.contact{background:linear-gradient(180deg,#120d07,#0b0906)}
+.people-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:720px;margin:0 auto}
+.pc{position:relative;background:linear-gradient(160deg,#1d160c,#110d08 60%);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center;transition:transform .3s cubic-bezier(.2,1.4,.4,1),border-color .3s}
+.pc:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--gold3)}
+.pc .av{width:64px;height:64px;font-size:30px;margin:0 auto 10px;animation:pulseAv 2.6s ease-in-out infinite}
+@keyframes pulseAv{50%{box-shadow:0 0 0 10px rgba(231,184,90,.12),0 0 30px rgba(231,184,90,.4)}}
+.pc b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:28px;color:var(--gold2)}
+.pc .tel{display:block;font-size:19px;font-weight:600;margin:2px 0 14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pc .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pc .acts .btn{padding:12px 18px;min-height:46px;font-size:15px}
+@media(max-width:560px){.people-c{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="vragen">
+  <div class="wrap">
+    <h2 class="reveal"><span class="gold">Vragen?</span></h2>
+    <p class="sub reveal">Bel of app gerust.</p>
+    <div class="people-c reveal">
+      <div class="pc"><span class="av">F</span><b>Felix</b><span class="tel">06 30 57 67 36</span>
+        <div class="acts"><a class="btn" href="https://wa.me/31630576736">WhatsApp</a><a class="btn ghost" href="tel:+31630576736">Bellen</a></div></div>
+      <div class="pc"><span class="av">Y</span><b>Yassine</b><span class="tel">06 45 54 55 11</span>
+        <div class="acts"><a class="btn" href="https://wa.me/31645545511">WhatsApp</a><a class="btn ghost" href="tel:+31645545511">Bellen</a></div></div>
+    </div>
+  </div>
+</section>
+
 <footer>31 december · 20:00 · Viandenstraat 7, ’s-Hertogenbosch &nbsp;·&nbsp; <a href="#host" style="color:var(--muted)">organisator</a> &nbsp;·&nbsp; Gemaakt door FKM Design</footer>
 
 <script>
@@ -398,7 +426,7 @@ const store = {
   set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 };
 /* Categorieën voor "Neem je iets mee?" – pas gerust aan */
-const BRING = [["drinken","🍾 Drinken"],["hapjes","🍢 Hapjes"],["oliebollen","🍩 Oliebollen"],["toetje","🍰 Toetje"],["vuurwerk","🎆 Vuurwerk"],["muziek","🎶 Muziek / speaker"],["anders","✨ Iets anders"]];
+const BRING = [["drinken","🍾 Drinken"],["hapjes","🍢 Hapjes"],["oliebollen","🍩 Oliebollen"],["toetje","🍰 Toetje"],["vuurwerk","🎆 Vuurwerk"],["muziek","🎶 Muziek / speaker"],["anders","✨ Iets anders"],["niets","🙌 Niets, ik heb al meegelegd"]];
 const bringLabel = k => (BRING.find(b => b[0] === k) || [k, k])[1];
 const arr = v => Array.isArray(v) ? v : String(v || "").split(/\s*[;,]\s*/).filter(Boolean);
 
@@ -551,7 +579,7 @@ async function loadGuests(){
     $("going").innerHTML = people ? `<b>${esc(people)}</b> ${people === 1 ? "persoon komt" : "personen komen"} al` : "";
     countUp($("bigCount"), people);
     $("bigLabel").textContent = people === 1 ? "gast bevestigd" : "gasten bevestigd";
-    const b = r.bring || {}, bk = Object.keys(b).filter(k => b[k] > 0);
+    const b = r.bring || {}, bk = Object.keys(b).filter(k => b[k] > 0 && k !== "niets");
     $("taken").textContent = bk.length ? "Wordt al meegenomen: " + bk.map(k => `${bringLabel(k).replace(/^\S+\s/, "")} (${b[k]}×)`).join(", ") : "";
     const guests = (r.guests || []).slice().sort((a,b) => (a.status === "ja" ? 0 : 1) - (b.status === "ja" ? 0 : 1));
     const key = JSON.stringify(guests);
@@ -570,6 +598,12 @@ const me = store.get("rsvp_me") || {};
 if (!me.id) me.id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
 const person = '<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.5"/><path d="M3 22c0-5 4-8.5 9-8.5s9 3.5 9 8.5z"/></svg>';
 $("bring").innerHTML = BRING.map(([k,l]) => `<span><input type="checkbox" id="b-${k}" value="${k}"><label for="b-${k}">${l}</label></span>`).join("");
+$("bring").addEventListener("change", e => {
+  const t = e.target; if (!t.checked) return;
+  if (t.value === "niets") { document.querySelectorAll("#bring input").forEach(c => { if (c !== t) c.checked = false; }); $("bringNote").value = ""; }
+  else $("b-niets").checked = false;
+  $("bringNote").disabled = $("b-niets").checked;
+});
 const extraNames = () => [...document.querySelectorAll("#extra input")].map(i => i.value.trim());
 const setCount = (n, names) => {
   const keep = names || extraNames();
@@ -594,6 +628,7 @@ function fillFromMe(){
   if (me.note) $("note").value = me.note;
   if (me.bringNote) $("bringNote").value = me.bringNote;
   arr(me.bring).forEach(k => { const c = $("b-" + k); if (c) c.checked = true; });
+  $("bringNote").disabled = $("b-niets").checked;
   $("countField").classList.toggle("hidden", me.status === "nee");
   $("bringField").classList.toggle("hidden", me.status === "nee");
 }
@@ -656,8 +691,8 @@ function render(){
 }
 function bringers(){ return rows.filter(r => r.status !== "nee" && (arr(r.bring).length || r.bringNote)); }
 function renderReport(){
-  const bs = bringers();
-  $("reportSub").textContent = bs.length ? `${bs.length} ${bs.length === 1 ? "gast neemt" : "gasten nemen"} iets mee.` : "Nog niemand heeft aangegeven iets mee te nemen.";
+  const bs = bringers(), real = bs.filter(r => arr(r.bring).some(b => b !== "niets") || r.bringNote).length;
+  $("reportSub").textContent = (real ? `${real} ${real === 1 ? "gast neemt" : "gasten nemen"} iets mee.` : "Nog niemand heeft aangegeven iets mee te nemen.") + ` Leeg vakje = nog niemand.`;
   const cats = BRING.map(([k,l]) => ({k, l, who: bs.filter(r => arr(r.bring).includes(k))}));
   const noCat = bs.filter(r => !arr(r.bring).length);
   if (noCat.length) cats.push({k:"_", l:"📝 Zonder categorie", who: noCat});
