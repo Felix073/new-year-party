@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>New Year Party · 31 december</title>
-<meta name="description" content="Oud & Nieuw op donderdag 31 december vanaf 20:00 in 's-Hertogenbosch. Laat weten of je komt.">
+<meta name="description" content="Oud & Nieuw op donderdag 31 december vanaf 21:00 in 's-Hertogenbosch. Laat weten of je komt.">
 <meta property="og:title" content="New Year Party · 31 december">
-<meta property="og:description" content="Donderdag 31 december, vanaf 20:00 · Viandenstraat 7, 's-Hertogenbosch. Laat weten of je komt.">
+<meta property="og:description" content="Donderdag 31 december, vanaf 21:00 · Viandenstraat 7, 's-Hertogenbosch. Laat weten of je komt.">
 <meta name="theme-color" content="#0b0a08">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,7 +113,7 @@ button{font:inherit;color:inherit}
     </h1>
     <div class="hero-foot">
       <div>
-        <p class="when" data-reveal>Donderdag <em>31 december</em>, vanaf 20:00 tot laat. Viandenstraat 7, ’s-Hertogenbosch.</p>
+        <p class="when" data-reveal>Donderdag <em>31 december</em>, vanaf 21:00 tot laat. Viandenstraat 7, ’s-Hertogenbosch.</p>
         <div class="cta rv" style="--d:.3s"><a class="btn mag" href="#rsvp">Laat weten of je komt <span class="arr">→</span></a><a class="btn ghost mag" href="#details">Details</a></div>
         <p class="going" id="going"></p>
       </div>
@@ -145,11 +145,11 @@ button{font:inherit;color:inherit}
   <div class="wrap">
     <h2 class="h2" data-reveal>Eén avond, <em>één</em> jaarwisseling.</h2>
     <div class="dgrid">
-      <div class="dcell rv"><span class="label">Wanneer</span><p class="big">Donderdag 31 december 2026<br>vanaf 20:00</p></div>
+      <div class="dcell rv"><span class="label">Wanneer</span><p class="big">Donderdag 31 december 2026<br>vanaf 21:00</p></div>
       <div class="dcell rv" style="--d:.1s"><span class="label">Waar</span><p class="big">Viandenstraat 7<br>5224 VW ’s-Hertogenbosch</p>
         <a class="tlink" href="https://www.google.com/maps/search/?api=1&amp;query=Viandenstraat+7+5224+VW+%27s-Hertogenbosch">Route plannen <span>→</span></a></div>
       <div class="dcell rv" style="--d:.2s"><span class="label">In je agenda</span><p class="big">Zet de avond alvast vast.</p>
-        <div class="tl"><a class="tlink" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=New%20Year%20Party&amp;dates=20261231T190000Z/20270101T030000Z&amp;location=Viandenstraat%207%2C%205224%20VW%20%27s-Hertogenbosch">Google Agenda <span>→</span></a>
+        <div class="tl"><a class="tlink" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=New%20Year%20Party&amp;dates=20261231T200000Z/20270101T030000Z&amp;location=Viandenstraat%207%2C%205224%20VW%20%27s-Hertogenbosch">Google Agenda <span>→</span></a>
         <button class="tlink" type="button" id="ics">Apple / Outlook (.ics) <span>↓</span></button></div></div>
     </div>
   </div>
@@ -487,7 +487,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 {
 /* ====== Instellingen ====== */
 const API_URL = "https://script.google.com/macros/s/AKfycbxjkgFgOf-ZpLpJlFRx2LgKB81isFcIlny8fSFYh5ocGnsnQHqLCneXnFFcvvDe7ejowg/exec";
-const PARTY = new Date(2026, 11, 31, 20, 0, 0);
+const PARTY = new Date(2026, 11, 31, 21, 0, 0);
 const BRING = [["drinken","Drinken"],["hapjes","Hapjes"],["oliebollen","Oliebollen"],["toetje","Toetje"],["vuurwerk","Vuurwerk"],["muziek","Muziek / speaker"],["anders","Iets anders"],["niets","Niets, ik heb al meegelegd"]];
 
 const DEMO = !API_URL;
@@ -544,8 +544,58 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
     const last = colEls[3];
     last.style.transition = "transform 1s cubic-bezier(.34,1.56,.64,1)"; last.style.transitionDelay = "0s";
     last.style.transform = `translateY(-${cols[3].then}em)`;
+    [0.22, 0.5, 0.78].forEach((f, i) => setTimeout(() => heroFW.launch(BW * f, BH * (0.16 + i % 2 * 0.08)), 250 + i * 220));
   }, 3000);
 }));
+
+/* ---------- fireworks engine ---------- */
+const FW_COLS = [["#f6ead0","#d6bf8f"],["#ecdcb4","#fff7e6"],["#e9c9a8","#d6bf8f"],["#fffaf0","#cdb27a"]];
+const makeFireworks = (ctx, W, H) => {
+  const rockets = [], sparks = [], flashes = [];
+  const launch = (x, ty) => {
+    const w = W(), h = H();
+    const side = Math.random() < 0.7 ? (Math.random() < 0.5 ? 0.06 + Math.random() * 0.24 : 0.7 + Math.random() * 0.24) : 0.3 + Math.random() * 0.4;
+    rockets.push({x: x ?? w * side, y: h + 10, ty: ty ?? h * (0.12 + Math.random() * 0.33), vy: -(h / 70 + Math.random() * 3), c: FW_COLS[Math.floor(Math.random() * FW_COLS.length)], sway: (Math.random() - 0.5) * 0.6});
+  };
+  const burst = (x, y, c) => {
+    const kind = Math.random(), n = kind < 0.3 ? 64 : 110 + Math.floor(Math.random() * 50);
+    const k = Math.max(1.1, Math.min(1.9, W() / 760)), ring = kind < 0.3, willow = kind > 0.78, sp = (ring ? 3.6 : 2 + Math.random() * 3.2) * k;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.08, v = ring ? sp : Math.pow(Math.random(), 0.5) * sp + 0.4;
+      sparks.push({x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, d: willow ? 0.006 + Math.random() * 0.004 : 0.011 + Math.random() * 0.01, g: willow ? 0.045 : 0.03, c: Math.random() < 0.25 ? c[1] : c[0], tw: Math.random() < 0.35});
+    }
+    flashes.push({x, y, life: 1, r: 70 * Math.max(1.1, Math.min(1.9, W() / 760))});
+    for (let i = 0; i < 14; i++) sparks.push({x, y, px: x, py: y, vx: (Math.random() - 0.5) * 1.2, vy: (Math.random() - 0.5) * 1.2, life: 0.7, d: 0.03, g: 0.01, c: "#fffaf0", tw: false});
+  };
+  const step = () => {
+    ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i]; r.y += r.vy; r.vy *= 0.985; r.x += r.sway;
+      const g = ctx.createLinearGradient(r.x, r.y, r.x - r.sway * 10, r.y - r.vy * 6);
+      g.addColorStop(0, "rgba(255,247,230,.95)"); g.addColorStop(1, "rgba(214,191,143,0)");
+      ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x - r.sway * 10, r.y - r.vy * 6); ctx.stroke();
+      if (r.y <= r.ty || r.vy > -1.2) { burst(r.x, r.y, r.c); rockets.splice(i, 1); }
+    }
+    for (let i = flashes.length - 1; i >= 0; i--) {
+      const f = flashes[i]; f.life -= 0.06; if (f.life <= 0) { flashes.splice(i, 1); continue; }
+      const rg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * (1.4 - f.life * 0.6));
+      rg.addColorStop(0, `rgba(255,244,220,${0.55 * f.life})`); rg.addColorStop(1, "rgba(214,191,143,0)");
+      ctx.globalAlpha = 1; ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 1.4, 0, 6.283); ctx.fill();
+    }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i]; s.px = s.x; s.py = s.y;
+      s.vx *= 0.975; s.vy = s.vy * 0.975 + s.g; s.x += s.vx; s.y += s.vy; s.life -= s.d;
+      if (s.life <= 0) { sparks.splice(i, 1); continue; }
+      const a = s.tw && s.life < 0.45 ? s.life * (Math.random() < 0.5 ? 1.6 : 0.2) : s.life;
+      ctx.globalAlpha = Math.max(0, Math.min(1, a)); ctx.strokeStyle = s.c; ctx.lineWidth = 1.9 * s.life + 0.5;
+      ctx.beginPath(); ctx.moveTo(s.px - s.vx * 2.6, s.py - s.vy * 2.6); ctx.lineTo(s.x, s.y); ctx.stroke();
+      ctx.fillStyle = "#fff8ea"; ctx.fillRect(s.x - 1, s.y - 1, 2, 2);
+    }
+    ctx.restore();
+    return rockets.length + sparks.length + flashes.length;
+  };
+  return {launch, step};
+};
 
 /* ---------- hero light + bubbles ---------- */
 const hero = $("hero");
@@ -555,15 +605,19 @@ if (fine) hero.addEventListener("pointermove", e => {
   hero.style.setProperty("--sy", ((e.clientY - r.top) / r.height * 100) + "%");
 });
 const bc = $("bubbles"), bx = bc.getContext("2d");
+hero.addEventListener("pointerdown", e => { if (e.target.closest("a,button")) return; const r = hero.getBoundingClientRect(); heroFW.launch(e.clientX - r.left, Math.max(60, e.clientY - r.top)); });
 let BW = 0, BH = 0, heroOn = true;
 const DPR = Math.min(2, devicePixelRatio || 1);
 const sizeB = () => { BW = hero.clientWidth; BH = hero.clientHeight; bc.width = BW * DPR; bc.height = BH * DPR; bx.setTransform(DPR,0,0,DPR,0,0); };
 sizeB(); addEventListener("resize", sizeB);
 const bub = Array.from({length: 46}, () => ({x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 2.2, v: 0.08 + Math.random() * 0.3, p: Math.random() * 6.28, a: 0.15 + Math.random() * 0.45}));
 new IntersectionObserver(e => heroOn = e[0].isIntersecting).observe(hero);
-const bubbleFrame = () => {
+const heroFW = makeFireworks(bx, () => BW, () => BH);
+let nextFW = performance.now() + 3300;
+const bubbleFrame = (t) => {
   if (heroOn) {
     bx.clearRect(0, 0, BW, BH);
+    if (t > nextFW) { heroFW.launch(); if (Math.random() < 0.35) setTimeout(() => heroFW.launch(), 260); nextFW = t + 1100 + Math.random() * 1700; }
     for (const b of bub) {
       b.y -= b.v / BH * 1.6; b.p += 0.02;
       if (b.y < -0.02) { b.y = 1.02; b.x = Math.random(); }
@@ -572,6 +626,7 @@ const bubbleFrame = () => {
       bx.strokeStyle = `rgba(236,220,180,${b.a})`; bx.lineWidth = 0.8; bx.stroke();
       if (b.r > 2) { bx.fillStyle = `rgba(236,220,180,${b.a * 0.25})`; bx.fill(); }
     }
+    heroFW.step();
   }
   requestAnimationFrame(bubbleFrame);
 };
@@ -595,7 +650,7 @@ tick(); setInterval(tick, 1000);
 
 /* ---------- calendar file ---------- */
 $("ics").onclick = () => {
-  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//FKM Design//New Year Party//NL","BEGIN:VEVENT","UID:nyp-2026@felix073.github.io","DTSTAMP:20261207T000000Z","DTSTART:20261231T190000Z","DTEND:20270101T030000Z","SUMMARY:New Year Party","LOCATION:Viandenstraat 7\\, 5224 VW 's-Hertogenbosch","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//FKM Design//New Year Party//NL","BEGIN:VEVENT","UID:nyp-2026@felix073.github.io","DTSTAMP:20261207T000000Z","DTSTART:20261231T200000Z","DTEND:20270101T030000Z","SUMMARY:New Year Party","LOCATION:Viandenstraat 7\\, 5224 VW 's-Hertogenbosch","END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"})); a.download = "new-year-party.ics"; document.body.appendChild(a); a.click(); a.remove();
 };
 
@@ -619,17 +674,20 @@ const confetti = () => {
     const left = i % 2 === 0, a = left ? -Math.PI/2 + 0.55 + Math.random() * 0.35 : -Math.PI/2 - 0.55 - Math.random() * 0.35, sp = 9 + Math.random() * 9;
     strips.push({x: left ? -10 : innerWidth + 10, y: innerHeight * 0.75, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, w: 4 + Math.random() * 4, h: 10 + Math.random() * 12, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, c: cols[i % 4], life: 1});
   }
+  for (let i = 0; i < 5; i++) setTimeout(() => { pageFW.launch(innerWidth * (0.15 + i * 0.175), innerHeight * (0.12 + (i % 2) * 0.12)); if (!cRun) { cRun = true; requestAnimationFrame(cFrame); } }, 200 + i * 260);
   if (!cRun) { cRun = true; requestAnimationFrame(cFrame); }
 };
+const pageFW = makeFireworks(cx, () => innerWidth, () => innerHeight);
 const cFrame = () => {
   cx.clearRect(0, 0, innerWidth, innerHeight);
+  const fwLeft = pageFW.step();
   strips = strips.filter(s => s.life > 0 && s.y < innerHeight + 40);
   for (const s of strips) {
     s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.22; s.x += s.vx; s.y += s.vy; s.r += s.vr; s.life -= 0.004;
     cx.save(); cx.translate(s.x, s.y); cx.rotate(s.r); cx.scale(Math.cos(s.r * 2), 1); cx.globalAlpha = Math.min(1, s.life * 2);
     cx.fillStyle = s.c; cx.fillRect(-s.w/2, -s.h/2, s.w, s.h); cx.restore();
   }
-  if (strips.length) requestAnimationFrame(cFrame); else { cRun = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
+  if (strips.length || fwLeft) requestAnimationFrame(cFrame); else { cRun = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
 };
 
 /* ---------- API ---------- */
@@ -776,7 +834,7 @@ const showThanks = celebrate => {
   const first = String(me.name || "").split(" ")[0];
   $("thx").textContent = me.status === "nee" ? "Jammer" : "Dank je";
   $("thxTitle").textContent = me.status === "ja" ? `Tot donderdag, ${first}.` : me.status === "misschien" ? `Genoteerd, ${first}.` : `Bedankt voor het laten weten, ${first}.`;
-  $("thxText").textContent = me.status === "ja" ? `Je staat op de lijst${me.count > 1 ? ` met ${me.count} personen` : ""}. We zien je op 31 december vanaf 20:00.`
+  $("thxText").textContent = me.status === "ja" ? `Je staat op de lijst${me.count > 1 ? ` met ${me.count} personen` : ""}. We zien je op 31 december vanaf 21:00.`
     : me.status === "misschien" ? "Laat het nog even weten zodra je het zeker weet. Je kunt je antwoord hier altijd aanpassen."
     : "Een fijne jaarwisseling alvast. Verandert er iets, dan kun je je antwoord hier aanpassen.";
   $("card").classList.add("flipped");
@@ -822,7 +880,7 @@ function render(){
 }
 const reportText = () => {
   const sum = s => rows.filter(r => r.status === s).reduce((a,r) => a + (Number(r.count) || 0), 0);
-  const L = ["NEW YEAR PARTY · 31 dec 20:00 · Viandenstraat 7, 's-Hertogenbosch", "", `Zeker: ${sum("ja")} · Misschien: ${sum("misschien")} · Verwacht: ${Math.round(sum("ja") + sum("misschien") / 2)}`, ""];
+  const L = ["NEW YEAR PARTY · 31 dec 21:00 · Viandenstraat 7, 's-Hertogenbosch", "", `Zeker: ${sum("ja")} · Misschien: ${sum("misschien")} · Verwacht: ${Math.round(sum("ja") + sum("misschien") / 2)}`, ""];
   for (const [st, t] of [["ja","KOMEN"],["misschien","MISSCHIEN"],["nee","KOMEN NIET"]]) {
     const g = rows.filter(r => r.status === st).sort((a,b) => String(a.name).localeCompare(String(b.name))); if (!g.length) continue;
     L.push(`${t} (${g.length})`); g.forEach(r => L.push(`- ${r.name}${arr(r.extra).length ? " + " + arr(r.extra).join(", ") : ""}${st !== "nee" ? ` (${r.count} pers.)` : ""}${r.note ? " · " + r.note : ""}`)); L.push("");
