@@ -1,38 +1,20 @@
 # New Year Party – RSVP-website
 
-Gasten openen de link, vullen hun naam in, kiezen **Ja / Misschien / Nee**, geven aan met hoeveel personen ze komen (met de **naam van iedere meegenomen gast**) en wat ze **meenemen** (drinken, hapjes, oliebollen enz.).
+Live: https://felix073.github.io/new-year-party/
+Gastenlijst (alleen organisator): https://felix073.github.io/new-year-party/#host – pincode staat in `Code.gs` (`HOST_PIN`).
 
-- **Voor iedereen** zichtbaar: hoeveel mensen er komen, een muur met namen ("Wie komt er?") en wat er al wordt meegenomen. Zo voorkom je dat iedereen chips meeneemt.
-- **Alleen voor jou** op `#host` (bijv. `https://jouwsite.nl/#host`), met pincode: de volledige gastenlijst met totalen, een verwacht aantal (ja + de helft van misschien), de namen van alle meegenomen gasten, berichten, en het **meeneem-rapport** per categorie. Via *Kopieer rapport* krijg je het hele overzicht als tekst (bijv. voor WhatsApp), en via *Print / PDF* kun je het als PDF opslaan.
+Gasten geven aan of ze komen (ja/misschien/nee), met hoeveel personen (met naam van iedere meegenomen gast) en wat ze meenemen. Op `#host` zie je de volledige lijst, het verwachte aantal, het meeneem-rapport, *Kopieer rapport* (tekst voor WhatsApp) en *Print / PDF*.
 
-Zonder koppeling draait de site in **demo-modus**: antwoorden blijven dan alleen in je eigen browser, en de pincode is `demo`.
+## Opslag
 
-## 1. Opslag koppelen (Google Sheet, ±5 minuten)
+De antwoorden worden opgeslagen in het Google Apps Script-project **New Year Party RSVP** (account van Felix), in de *Script properties*. Er is geen Google Sheet nodig, en het telt niet mee voor de Drive-opslag.
 
-1. Maak een nieuwe Google Sheet aan, bijvoorbeeld "Nieuwjaar RSVP".
-2. Ga naar **Extensies → Apps Script**.
-3. Vervang de code door de inhoud van `Code.gs` en kies bij `HOST_PIN` je eigen pincode.
-4. Klik op **Implementeren → Nieuwe implementatie** en kies als type **Web-app**:
-   - Uitvoeren als: **Ik**
-   - Wie heeft toegang: **Iedereen**
-5. Geef toestemming (bij "Google heeft deze app niet geverifieerd" kies je *Geavanceerd → Ga naar …*).
-6. Kopieer de **Web-app-URL** (die eindigt op `/exec`).
-7. Open `index.html` en plak die URL bij `const API_URL = "";` (onderaan, in het script).
-
-Alle reacties komen in het tabblad **RSVP** van je Sheet. Als iemand opnieuw reageert vanaf dezelfde telefoon, wordt zijn eerdere antwoord bijgewerkt in plaats van dubbel toegevoegd.
-
-> Wijzig je later `Code.gs`, kies dan **Implementaties beheren → Bewerken → Nieuwe versie**, dan blijft de URL hetzelfde.
-
-## 2. Online zetten
-
-- **GitHub Pages**: maak een repo aan, zet `index.html` erin en zet onder *Settings → Pages* de branch `main` aan.
-- Of sleep de map naar **Netlify Drop** (app.netlify.com/drop).
-
-Deel daarna de link met je gasten (bijvoorbeeld samen met de flyer in de groepsapp).
+- `Code.gs` in deze repo is een kopie van de code in dat project.
+- Wijzig je `Code.gs`, plak het dan in het Apps Script-project en kies **Implementeren → Implementaties beheren → Bewerken → Nieuwe versie**. De URL blijft dan hetzelfde.
+- Een antwoord verwijderen: Apps Script-project → Projectinstellingen → Scriptproperty's bewerken.
 
 ## Aanpassen
 
-- Datum en tijd voor het aftellen: `const PARTY = new Date(2026, 11, 31, 20, 0, 0);` (maand 11 = december).
-- Maximaal aantal personen per aanmelding: 10 (in `index.html` en `Code.gs`).
-- Categorieën voor *Neem je iets mee?*: de lijst `BRING` bovenaan het script in `index.html`.
-- Gebruikte je al een eerdere versie van `Code.gs`? Verwijder dan het tabblad **RSVP** in je Sheet, zodat het opnieuw wordt aangemaakt met de nieuwe kolommen.
+- Datum/tijd aftellen: `const PARTY = new Date(2026, 11, 31, 20, 0, 0);` (maand 11 = december).
+- Categorieën voor *Neem je iets mee?*: `BRING` bovenaan het script in `index.html`.
+- Contactgegevens: sectie *Vragen?* in `index.html`.
