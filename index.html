@@ -36,7 +36,6 @@ a{color:var(--gold2)}
 .reveal{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 .hidden{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -391,7 +390,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px;bor
 const API_URL = "";
 const PARTY = new Date(2026, 11, 31, 20, 0, 0);
 const DEMO = !API_URL;
-const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const RM = false; /* animaties altijd aan, ook als het apparaat "minder beweging" heeft ingesteld */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = {
