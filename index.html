@@ -199,8 +199,8 @@ textarea{min-height:84px;resize:vertical}
 .people svg{width:22px;height:22px;fill:var(--gold);animation:popIn .35s cubic-bezier(.2,1.6,.4,1)}
 @keyframes popIn{from{transform:scale(0)}}
 .extra{display:grid;gap:8px;margin:14px 0 0}
-.extra label{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);animation:fadeUp .4s both}
-.extra label span{flex:none;width:92px}
+.extra .xrow{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);animation:fadeUp .4s both}
+.extra .xrow>span:first-child{flex:none;width:64px}
 .bring{display:flex;flex-wrap:wrap;gap:8px}
 .bring span{position:relative;display:inline-flex}
 .bring input,.choices input{position:absolute;left:50%;top:50%;width:1px;height:1px;opacity:0;pointer-events:none}
@@ -209,6 +209,16 @@ textarea{min-height:84px;resize:vertical}
 .bring input:checked+label{border-color:var(--gold);color:var(--gold2);background:rgba(231,184,90,.15);transform:scale(1.05)}
 .bring input:focus-visible+label{outline:2px solid var(--gold2);outline-offset:2px}
 .taken{font-size:14px;color:var(--muted);margin:10px 0 0}
+.namerow{display:flex;gap:8px;align-items:center}
+.namerow input[type=text]{flex:1}
+.seg{display:inline-flex;flex:none;border:1.5px solid var(--line);border-radius:999px;padding:3px;background:#0b0805}
+.seg input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.seg label{display:grid;place-items:center;min-width:44px;height:40px;padding:0 10px;border-radius:999px;cursor:pointer;font-weight:700;font-size:15px;color:var(--muted);transition:background .2s,color .2s,transform .2s}
+.seg label:hover{color:var(--ink)}
+.seg input:checked+label{background:linear-gradient(180deg,var(--gold2),var(--gold3));color:#1a1206;transform:scale(1.05)}
+.seg input:focus-visible+label{outline:2px solid var(--gold2);outline-offset:2px}
+.seg{position:relative}
+.extra .namerow{flex:1 1 220px}
 .err{color:var(--no);font-size:14px;margin:6px 0 0;min-height:1em}
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
@@ -226,7 +236,8 @@ textarea{min-height:84px;resize:vertical}
     <form class="card reveal" id="form" novalidate>
       <div class="field">
         <label for="name">Je naam</label>
-        <input type="text" id="name" autocomplete="name" maxlength="60" placeholder="Voor- en achternaam" required>
+        <div class="namerow"><input type="text" id="name" autocomplete="name" maxlength="60" placeholder="Voor- en achternaam" required>
+        <span class="seg" role="radiogroup" aria-label="Jij bent"><input type="radio" name="g0" id="g0m" value="m"><label for="g0m" title="Man">M</label><input type="radio" name="g0" id="g0v" value="v"><label for="g0v" title="Vrouw">V</label></span></div>
         <p class="err" id="nameErr"></p>
       </div>
       <div class="field" role="radiogroup" aria-labelledby="lgStatus">
@@ -410,6 +421,57 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px;bor
   </div>
 </section>
 
+<!-- ============ RATIO ============ -->
+<style>
+.ratio{background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(231,184,90,.14),transparent 70%),#0d0a06;border-top:1px solid var(--line)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;max-width:860px;margin:0 auto}
+.donut{position:relative;width:min(300px,70vw);aspect-ratio:1;margin:0 auto;border-radius:50%;background:conic-gradient(var(--v) 0 calc(var(--p,0)*1%),var(--m) 0 100%);transition:--p 1.4s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 60px rgba(231,184,90,.25);animation:spinIn 1.4s cubic-bezier(.2,.8,.2,1)}
+@property --p{syntax:"<number>";inherits:false;initial-value:0}
+@keyframes spinIn{from{transform:rotate(-180deg) scale(.6);opacity:0}}
+.donut::after{content:"";position:absolute;inset:18%;border-radius:50%;background:#0d0a06;box-shadow:inset 0 0 30px rgba(0,0,0,.8)}
+.donut div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1}
+.donut b{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(40px,8vw,58px);line-height:1;color:var(--ink);white-space:nowrap}
+.donut small{color:var(--muted);font-size:14px}
+.ratio{--v:#ff8fb3;--m:#6fb7ff}
+.rrow{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--panel);margin:0 0 12px;animation:fadeUp .6s both}
+.rrow:nth-child(2){animation-delay:.12s}
+.rrow i{width:16px;height:16px;border-radius:50%;flex:none}
+.rrow span{flex:1;font-weight:600;font-size:17px}
+.rrow b{font-family:Anton,sans-serif;font-weight:400;font-size:34px;font-variant-numeric:tabular-nums}
+.rrow em{font-style:normal;color:var(--muted);font-size:15px;min-width:60px;text-align:right;font-variant-numeric:tabular-nums}
+.rbar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:#221a0f;margin:16px 0 8px}
+.rbar i{height:100%;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.rnote{color:var(--muted);font-size:14px;margin:4px 0 0}
+@media(max-width:700px){.rgrid{grid-template-columns:1fr}}
+</style>
+<section class="band ratio hidden" id="ratio">
+  <div class="wrap">
+    <h2><span class="gold">Man / vrouw</span></h2>
+    <p class="sub">Alleen met pincode.</p>
+    <form class="login" id="rLogin">
+      <input type="text" id="rPin" inputmode="numeric" autocomplete="off" placeholder="Pincode" aria-label="Pincode">
+      <button class="btn" type="submit">Bekijk</button>
+    </form>
+    <p class="err" id="rErr" style="text-align:center"></p>
+    <div id="rDash" class="hidden">
+      <div class="tools" style="justify-content:center;margin-bottom:24px">
+        <button class="tab" data-r="ja" aria-pressed="true">Zeker</button>
+        <button class="tab" data-r="alle" aria-pressed="false">Zeker + misschien</button>
+        <button class="btn ghost" type="button" id="rRefresh" style="min-height:42px;padding:8px 16px">Vernieuwen</button>
+      </div>
+      <div class="rgrid">
+        <div class="donut" id="donut"><div><b id="rRatio">0 : 0</b><small>vrouw : man</small></div></div>
+        <div>
+          <div class="rrow"><i style="background:var(--v)"></i><span>Vrouwen</span><b id="rV">0</b><em id="rVp">0%</em></div>
+          <div class="rrow"><i style="background:var(--m)"></i><span>Mannen</span><b id="rM">0</b><em id="rMp">0%</em></div>
+          <div class="rbar"><i id="rbV" style="width:0;background:var(--v)"></i><i id="rbM" style="width:0;background:var(--m)"></i></div>
+          <p class="rnote" id="rNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>31 december · 20:00 · Viandenstraat 7, ’s-Hertogenbosch &nbsp;·&nbsp; <a href="#host" style="color:var(--muted)">organisator</a> &nbsp;·&nbsp; Gemaakt door FKM Design</footer>
 
 <script>
@@ -546,6 +608,11 @@ function countUp(el, to){
 }
 
 /* ---------- API (Google Apps Script) of demo ---------- */
+function ratioCount(all){
+  const c = {ja:{m:0,v:0,o:0}, misschien:{m:0,v:0,o:0}};
+  all.forEach(r => { if (!c[r.status]) return; [r.gender, ...arr(r.extraGender)].slice(0, Math.max(1, r.count || 1)).forEach(g => c[r.status][g === "m" || g === "v" ? g : "o"]++); });
+  return c;
+}
 async function api(action, payload){
   if (DEMO) {
     const all = store.get("rsvp_demo_db") || [];
@@ -561,6 +628,7 @@ async function api(action, payload){
       return {ok:true, people: yes.reduce((a,r) => a + r.count, 0), bring, guests: all.filter(r => r.status !== "nee").map(r => ({name:r.name, count:r.count, status:r.status, extra:r.extra || []}))};
     }
     if (action === "list") return payload.pin === "demo" ? {ok:true, rows: all} : {ok:false, error:"Verkeerde pincode (in demo-modus: demo)"};
+    if (action === "ratio") return payload.pin === "demo" ? {ok:true, ...ratioCount(all)} : {ok:false, error:"Verkeerde pincode (in demo-modus: demo)"};
   }
   if (action === "save") {
     const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({action:"save", ...payload})});
@@ -604,14 +672,17 @@ $("bring").addEventListener("change", e => {
   else $("b-niets").checked = false;
   $("bringNote").disabled = $("b-niets").checked;
 });
-const extraNames = () => [...document.querySelectorAll("#extra input")].map(i => i.value.trim());
-const setCount = (n, names) => {
-  const keep = names || extraNames();
+const extraNames = () => [...document.querySelectorAll("#extra input[type=text]")].map(i => i.value.trim());
+const gOf = i => (document.querySelector(`input[name=g${i}]:checked`) || {}).value || "";
+const extraGenders = () => Array.from({length: count - 1}, (_, i) => gOf(i + 1));
+const seg = (i, val) => `<span class="seg" role="radiogroup" aria-label="Man of vrouw"><input type="radio" name="g${i}" id="g${i}m" value="m"${val === "m" ? " checked" : ""}><label for="g${i}m" title="Man">M</label><input type="radio" name="g${i}" id="g${i}v" value="v"${val === "v" ? " checked" : ""}><label for="g${i}v" title="Vrouw">V</label></span>`;
+const setCount = (n, names, genders) => {
+  const keep = names || extraNames(), keepG = genders || (document.querySelector("#extra") ? extraGenders() : []);
   count = Math.min(10, Math.max(1, n)); const o = $("count"); o.textContent = count;
   o.classList.remove("bump"); void o.offsetWidth; o.classList.add("bump");
   $("people").innerHTML = person.repeat(count);
   $("extra").innerHTML = Array.from({length: count - 1}, (_, i) =>
-    `<label><span>Gast ${i + 2}</span><input type="text" maxlength="60" placeholder="Naam van wie je meeneemt" value="${esc(keep[i] || "")}"></label>`).join("");
+    `<div class="xrow"><span>Gast ${i + 2}</span><span class="namerow"><input type="text" maxlength="60" placeholder="Naam van wie je meeneemt" aria-label="Naam gast ${i + 2}" value="${esc(keep[i] || "")}">${seg(i + 1, keepG[i])}</span></div>`).join("");
   $("extraErr").textContent = "";
 };
 $("minus").onclick = () => setCount(count - 1);
@@ -624,7 +695,8 @@ document.querySelectorAll('input[name=status]').forEach(r => r.addEventListener(
 function fillFromMe(){
   if (me.name) $("name").value = me.name;
   if (me.status) { const el = document.querySelector('input[name=status][value="'+me.status+'"]'); if (el) el.checked = true; }
-  setCount(me.count || 1, arr(me.extra));
+  setCount(me.count || 1, arr(me.extra), arr(me.extraGender));
+  if (me.gender) { const g = $("g0" + me.gender); if (g) g.checked = true; }
   if (me.note) $("note").value = me.note;
   if (me.bringNote) $("bringNote").value = me.bringNote;
   arr(me.bring).forEach(k => { const c = $("b-" + k); if (c) c.checked = true; });
@@ -649,12 +721,14 @@ $("form").addEventListener("submit", async e => {
   $("statusErr").textContent = st ? "" : "Kies ja, misschien of nee.";
   if (!name) shake($("name")); if (!st) shake($("choices"));
   const extra = st === "nee" ? [] : extraNames();
-  const missing = extra.some(x => !x);
-  $("extraErr").textContent = missing ? "Vul de naam in van iedereen die je meeneemt." : "";
-  if (missing) shake($("extra"));
-  if (!name || !st || missing) return;
+  const gender = gOf(0), extraGender = st === "nee" ? [] : extraGenders();
+  const missing = extra.some(x => !x), missingG = st !== "nee" && extraGender.some(x => !x);
+  if (name && !gender) { $("nameErr").textContent = "Kies M of V achter je naam."; shake(document.querySelector(".namerow .seg")); }
+  $("extraErr").textContent = missing ? "Vul de naam in van iedereen die je meeneemt." : missingG ? "Kies M of V bij iedere gast." : "";
+  if (missing || missingG) shake($("extra"));
+  if (!name || !st || !gender || missing || missingG) return;
   const bring = st === "nee" ? [] : [...document.querySelectorAll("#bring input:checked")].map(c => c.value);
-  const payload = {id: me.id, name, status: st, count: st === "nee" ? 0 : count, extra, bring, bringNote: st === "nee" ? "" : $("bringNote").value.trim(), note: $("note").value.trim()};
+  const payload = {id: me.id, name, gender, extraGender, status: st, count: st === "nee" ? 0 : count, extra, bring, bringNote: st === "nee" ? "" : $("bringNote").value.trim(), note: $("note").value.trim()};
   $("send").disabled = true; $("send").textContent = "Bezig…"; $("sendErr").textContent = "";
   try {
     const r = await api("save", payload);
@@ -729,8 +803,8 @@ async function loadList(){
   } catch(e) { $("pinErr").textContent = "Kon de lijst niet laden. Controleer de API_URL."; }
 }
 $("loginForm").addEventListener("submit", e => { e.preventDefault(); pin = $("pin").value.trim(); loadList(); });
-document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
-  filter = b.dataset.f; document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-pressed", x === b)); render();
+document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+  filter = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b)); render();
 });
 $("q").addEventListener("input", render);
 $("refresh").onclick = loadList;
@@ -739,8 +813,37 @@ $("copy").onclick = async () => {
   setTimeout(() => $("copy").textContent = "Kopieer rapport", 1800);
 };
 $("print").onclick = () => { try { window.print(); } catch(e){} };
+let rData = null, rMode = "ja", rPin = "";
+function renderRatio(){
+  if (!rData) return;
+  const pick = rMode === "ja" ? [rData.ja] : [rData.ja, rData.misschien];
+  const v = pick.reduce((a,c) => a + c.v, 0), m = pick.reduce((a,c) => a + c.m, 0), o = pick.reduce((a,c) => a + (c.o || 0), 0), t = v + m;
+  const pv = t ? Math.round(v / t * 1000) / 10 : 0, pm = t ? Math.round((100 - pv) * 10) / 10 : 0;
+  const gcd = (a,b) => b ? gcd(b, a % b) : a, g = gcd(v, m) || 1;
+  $("rRatio").textContent = t ? `${v / g} : ${m / g}` : "0 : 0";
+  countUp($("rV"), v); countUp($("rM"), m);
+  $("rVp").textContent = pv.toLocaleString("nl-NL") + "%"; $("rMp").textContent = pm.toLocaleString("nl-NL") + "%";
+  requestAnimationFrame(() => { $("donut").style.setProperty("--p", t ? pv : 50); $("rbV").style.width = pv + "%"; $("rbM").style.width = pm + "%"; });
+  $("rNote").textContent = `${t} ${t === 1 ? "persoon" : "personen"} ${rMode === "ja" ? "die zeker komen" : "die zeker of misschien komen"}, inclusief meegenomen gasten.` + (o ? ` ${o} zonder opgegeven geslacht (niet meegeteld).` : "");
+}
+async function loadRatio(){
+  $("rErr").textContent = "";
+  try {
+    const r = await api("ratio", {pin: rPin});
+    if (!r.ok) { $("rErr").textContent = r.error || "Verkeerde pincode."; shake($("rLogin")); return; }
+    rData = r; store.set("rsvp_rpin", rPin);
+    $("rLogin").classList.add("hidden"); $("rDash").classList.remove("hidden"); renderRatio();
+  } catch(e) { $("rErr").textContent = "Kon de gegevens niet laden."; }
+}
+$("rLogin").addEventListener("submit", e => { e.preventDefault(); rPin = $("rPin").value.trim(); loadRatio(); });
+$("rRefresh").onclick = loadRatio;
+document.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
+  rMode = b.dataset.r; document.querySelectorAll("[data-r]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderRatio();
+});
 function route(){
-  const isHost = location.hash === "#host";
+  const isHost = location.hash === "#host", isRatio = location.hash === "#ratio";
+  $("ratio").classList.toggle("hidden", !isRatio);
+  if (isRatio) { setTimeout(() => $("ratio").scrollIntoView(), 50); const sp = store.get("rsvp_rpin"); if (sp && !rData) { rPin = sp; loadRatio(); } }
   $("host").classList.toggle("hidden", !isHost);
   if (isHost) { setTimeout(() => $("host").scrollIntoView(), 50); const saved = store.get("rsvp_pin"); if (saved && !rows.length) { pin = saved; loadList(); } }
 }

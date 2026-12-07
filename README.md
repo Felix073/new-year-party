@@ -1,7 +1,8 @@
 # New Year Party – RSVP-website
 
 Live: https://felix073.github.io/new-year-party/
-Gastenlijst (alleen organisator): https://felix073.github.io/new-year-party/#host – pincode staat in `Code.gs` (`HOST_PIN`).
+Gastenlijst (alleen organisator): https://felix073.github.io/new-year-party/#host – pincode `HOST_PIN` in `Code.gs`.
+Man/vrouw-verhouding: https://felix073.github.io/new-year-party/#ratio – aparte pincode `RATIO_PIN` in `Code.gs`. De gastenlijst-pincode toont geen geslacht.
 
 Gasten geven aan of ze komen (ja/misschien/nee), met hoeveel personen (met naam van iedere meegenomen gast) en wat ze meenemen. Op `#host` zie je de volledige lijst, het verwachte aantal, het meeneem-rapport, *Kopieer rapport* (tekst voor WhatsApp) en *Print / PDF*.
 
