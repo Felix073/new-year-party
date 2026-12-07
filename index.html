@@ -830,7 +830,7 @@ async function loadRatio(){
   $("rErr").textContent = "";
   try {
     const r = await api("ratio", {pin: rPin});
-    if (!r.ok) { $("rErr").textContent = r.error || "Verkeerde pincode."; shake($("rLogin")); return; }
+    if (!r.ok) { $("rErr").textContent = "Verkeerde pincode."; shake($("rLogin")); return; }
     rData = r; store.set("rsvp_rpin", rPin);
     $("rLogin").classList.add("hidden"); $("rDash").classList.remove("hidden"); renderRatio();
   } catch(e) { $("rErr").textContent = "Kon de gegevens niet laden."; }
