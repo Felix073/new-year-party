@@ -3,475 +3,477 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>New Year Party – RSVP</title>
-<meta name="description" content="Oud & Nieuw feest op 31 december, 20:00 in 's-Hertogenbosch. Laat weten of je komt!">
-<meta property="og:title" content="You're invited: New Year Party 🎆">
-<meta property="og:description" content="31 december · 20:00 · Viandenstraat 7, 's-Hertogenbosch. Laat weten of je komt!">
+<title>New Year Party · 31 december</title>
+<meta name="description" content="Oud & Nieuw op donderdag 31 december vanaf 20:00 in 's-Hertogenbosch. Laat weten of je komt.">
+<meta property="og:title" content="New Year Party · 31 december">
+<meta property="og:description" content="Donderdag 31 december, vanaf 20:00 · Viandenstraat 7, 's-Hertogenbosch. Laat weten of je komt.">
+<meta name="theme-color" content="#0b0a08">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Instrument+Sans:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-/* VOICE: uitbundig, feestelijk, luxe zwart-goud zoals de flyer
-   IDEA: de flyer komt tot leven – vuurwerk, glitter, champagne, discobal
-   PICTURE: vuurwerk-canvas over de hele pagina, gouden 3D-titel, discobal, glazen met bubbels
-   COLOUR/TYPE: zwart #0b0906, goud-verloop, wit script; Anton + Great Vibes + Barlow
-   LAYOUT: hero als poster, ticker, aanmelding, wie-komt-er-muur, gastenlijst voor organisator */
-:root{--bg:#0b0906;--panel:#15110b;--line:#3a2e18;--gold:#e7b85a;--gold2:#ffd98a;--gold3:#a8782a;--ink:#f6efe1;--muted:#b9ab90;--ok:#7fcf8b;--maybe:#e7b85a;--no:#e0786a}
+/* Art direction: een gedrukte gala-uitnodiging bij nacht.
+   Warm zwart, één champagnetint, haarlijnen, veel lucht.
+   Bodoni Moda (display) · Pinyon Script (accent) · Instrument Sans (UI). */
+:root{
+  --night:#0b0a08; --night2:#13110d; --paper:#f2ecdf; --paper2:#e8e0cf;
+  --ink:#16130e; --cream:#efe7d7; --mute:#9a9180; --mute2:#6f685c;
+  --champ:#d6bf8f; --champ2:#ecdcb4; --line:rgba(239,231,215,.14); --line2:rgba(22,19,14,.14);
+  --serif:"Bodoni Moda",Didot,"Times New Roman",serif; --script:"Pinyon Script",cursive; --sans:"Instrument Sans",system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--gold2)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
-.gold{background:linear-gradient(100deg,var(--gold3) 0%,var(--gold) 20%,var(--gold2) 35%,#fff6d8 45%,var(--gold2) 55%,var(--gold) 70%,var(--gold3) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
-@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;appearance:none;border:0;cursor:pointer;font:700 17px/1 Barlow,sans-serif;letter-spacing:.02em;padding:16px 30px;min-height:50px;border-radius:999px;color:#1a1206;text-decoration:none;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));box-shadow:0 8px 30px -8px rgba(231,184,90,.7),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .2s,box-shadow .2s}
-.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3s ease-in-out infinite}
-@keyframes sweep{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 40px -8px rgba(231,184,90,.9)}
-.btn:disabled{opacity:.6;cursor:wait}
-.btn.ghost{background:transparent;color:var(--gold2);box-shadow:inset 0 0 0 1.5px var(--gold3)}
-.btn.ghost::after{display:none}
-:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-.reveal{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--cream);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--champ);color:var(--ink)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+.label{font:500 13px/1.3 var(--sans);letter-spacing:.02em;color:var(--mute)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.btn{--mx:0px;--my:0px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font:600 15px/1 var(--sans);letter-spacing:.01em;background:var(--champ);color:var(--ink);transform:translate(var(--mx),var(--my));transition:transform .35s var(--ease),background .25s}
+.btn:hover{background:var(--champ2)}
+.btn .arr{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--champ);color:var(--champ2)}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.dark:hover{background:#2a251c}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.in .w>span,.w.in>span{transform:none}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
 .hidden{display:none!important}
 </style>
 </head>
 <body>
-<canvas id="fx" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 
-<!-- ============ HERO ============ -->
+<!-- Top bar -->
 <style>
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:64px 16px 70px;overflow:hidden;cursor:crosshair;
-  background:radial-gradient(ellipse 55% 42% at 50% 40%,rgba(231,184,90,.25),transparent 70%),radial-gradient(ellipse at 50% 125%,rgba(168,120,42,.45),transparent 55%),var(--bg)}
-.deco{position:absolute;inset:0;pointer-events:none}
-.disco{position:absolute;left:50%;top:44%;width:min(62vw,520px);aspect-ratio:1;translate:-50% -50%;opacity:.55}
-.disco .rays{transform-origin:50% 50%;animation:spin 18s linear infinite}
-.disco .tiles{animation:twinkle 1.6s steps(2) infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes twinkle{50%{opacity:.55}}
-.ring{position:absolute;left:50%;top:44%;width:min(70vw,600px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid rgba(231,184,90,.5);box-shadow:0 0 40px rgba(231,184,90,.35),inset 0 0 40px rgba(231,184,90,.2);animation:pulse 3s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 80px rgba(231,184,90,.6),inset 0 0 60px rgba(231,184,90,.35);border-color:rgba(255,217,138,.8)}}
-.balloon{position:absolute;bottom:-40px;border-radius:50%;animation:bob 6s ease-in-out infinite}
-.balloon.g{background:radial-gradient(circle at 35% 30%,#fff3cf,#e7b85a 35%,#5a3d10)}
-.balloon.k{background:radial-gradient(circle at 35% 30%,#7a6748,#1d1710 40%,#050403)}
-@keyframes bob{50%{transform:translateY(-26px) rotate(4deg)}}
-.streamer{position:absolute;width:60px;animation:sway 4s ease-in-out infinite;transform-origin:top center}
-@keyframes sway{50%{transform:rotate(9deg) translateY(10px)}}
-.glass{position:absolute;bottom:10%;width:clamp(70px,11vw,150px);animation:toast 5s ease-in-out infinite}
-.glass.l{left:3%;transform-origin:bottom right;rotate:-14deg}
-.glass.r{right:3%;transform-origin:bottom left;rotate:14deg;animation-delay:-2.5s}
-@keyframes toast{0%,70%,100%{translate:0 0}80%{translate:var(--tx) -10px}88%{translate:0 0}}
-.glass.l{--tx:14px}.glass.r{--tx:-14px}
-.bubble{animation:rise 2.4s linear infinite}
-@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-120px);opacity:0}}
-.hero-in{position:relative;z-index:2;max-width:780px}
-.kicker{font-weight:600;letter-spacing:.32em;font-size:clamp(12px,1.6vw,15px);color:var(--gold);margin:0 0 6px;opacity:0;animation:fadeDown .8s .2s forwards}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
-.title{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.88;margin:0;font-size:clamp(84px,18vw,184px);letter-spacing:.01em;filter:drop-shadow(0 6px 0 #5a3d10) drop-shadow(0 20px 30px rgba(0,0,0,.7))}
-.title .ln{display:block}
-.title .ch{display:inline-block;opacity:0;transform:translateY(-120%) rotateX(80deg) scale(1.4);animation:drop .9s cubic-bezier(.2,1.4,.4,1) forwards}
-@keyframes drop{to{opacity:1;transform:none}}
-.party{font-family:"Great Vibes",cursive;font-size:clamp(78px,15vw,150px);line-height:.9;color:#fbf6ec;margin:-.08em 0 .05em;text-shadow:0 0 24px rgba(255,217,138,.55),0 4px 10px rgba(0,0,0,.7);clip-path:inset(0 100% 0 0);animation:write 1.6s 1.4s cubic-bezier(.6,0,.3,1) forwards,glow 2.5s 3s ease-in-out infinite}
-@keyframes write{to{clip-path:inset(0 -10% 0 0)}}
-@keyframes glow{50%{text-shadow:0 0 40px rgba(255,217,138,.95),0 0 80px rgba(231,184,90,.5),0 4px 10px rgba(0,0,0,.7)}}
-.tag{letter-spacing:.24em;font-weight:600;font-size:clamp(12px,1.6vw,15px);margin:4px 0 24px;opacity:0;animation:fadeUp .8s 2.6s forwards}
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 auto 24px;max-width:660px;border:1px solid var(--line);border-radius:18px;background:rgba(11,9,6,.65);backdrop-filter:blur(6px);opacity:0;animation:fadeUp .8s 2.8s forwards}
-.facts div{padding:14px 10px}.facts div+div{border-left:1px solid var(--line)}
-.facts small{display:block;color:var(--muted);font-size:13px;letter-spacing:.08em}
-.facts b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,4vw,32px);color:var(--gold2);white-space:nowrap}
-.facts span{font-size:15px;font-weight:600;color:var(--gold2);line-height:1.3;display:block}
-.cd{display:flex;justify-content:center;gap:10px;margin:0 0 26px;opacity:0;animation:fadeUp .8s 3s forwards}
-.cd div{min-width:72px;padding:8px 6px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#1d160c,#0d0a06);box-shadow:inset 0 1px 0 rgba(255,217,138,.15);perspective:300px}
-.cd b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:30px;color:var(--ink);font-variant-numeric:tabular-nums}
-.cd b.flip{animation:flip .5s ease}
-@keyframes flip{0%{transform:rotateX(90deg);color:var(--gold2)}100%{transform:none}}
-.cd small{color:var(--muted);font-size:13px}
-.cta{opacity:0;animation:fadeUp .8s 3.2s forwards}
-.going{margin:18px 0 0;color:var(--muted);font-size:16px;min-height:1.5em}
-.going b{color:var(--gold2);font-family:Anton,sans-serif;font-weight:400;font-size:22px}
-.tap{position:absolute;bottom:18px;left:50%;translate:-50% 0;color:var(--muted);font-size:13px;z-index:2;animation:hint 2s ease-in-out infinite}
-@keyframes hint{50%{opacity:.4;transform:translateY(4px)}}
-@media(max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.cd div{min-width:62px}.glass{bottom:3%;opacity:.7}}
+.top{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.top.scrolled{background:rgba(11,10,8,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.mark{font:italic 500 20px/1 var(--serif);text-decoration:none;letter-spacing:.01em}
+.mark b{font-weight:500;color:var(--champ)}
+.top nav{display:flex;gap:28px;align-items:center}
+.top nav a.t{font-size:14px;color:var(--mute);text-decoration:none;transition:color .2s}
+.top nav a.t:hover{color:var(--cream)}
+.top .btn{min-height:40px;padding:0 18px;font-size:14px}
+@media(max-width:640px){.top nav a.t{display:none}}
 </style>
-<header class="hero" id="hero">
-  <div class="deco" aria-hidden="true">
-    <div class="ring"></div>
-    <svg class="disco" viewBox="0 0 200 200">
-      <defs>
-        <radialGradient id="db" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#9a9389"/><stop offset="1" stop-color="#15120d"/></radialGradient>
-        <clipPath id="dc"><circle cx="100" cy="100" r="62"/></clipPath>
-        <pattern id="tp" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="rgba(255,255,255,.16)"/></pattern>
-      </defs>
-      <g class="rays" opacity=".35">
-        <path d="M100 100 L60 0 L80 0Z M100 100 L200 60 L200 80Z M100 100 L140 200 L120 200Z M100 100 L0 140 L0 120Z M100 100 L185 10 L195 22Z M100 100 L10 185 L22 195Z" fill="#ffd98a"/>
-      </g>
-      <circle cx="100" cy="100" r="62" fill="url(#db)"/>
-      <rect class="tiles" x="30" y="30" width="140" height="140" fill="url(#tp)" clip-path="url(#dc)"/>
-    </svg>
-    <svg class="streamer" style="left:2%;top:4%" viewBox="0 0 60 200"><path d="M30 0c30 25-30 50 0 75s-30 50 0 75s-30 40 0 50" fill="none" stroke="#e7b85a" stroke-width="8" stroke-linecap="round"/></svg>
-    <svg class="streamer" style="right:3%;top:22%;animation-delay:-2s" viewBox="0 0 60 200"><path d="M30 0c-30 25 30 50 0 75s30 50 0 75s30 40 0 50" fill="none" stroke="#e7b85a" stroke-width="8" stroke-linecap="round"/></svg>
-    <svg class="streamer" style="left:14%;top:55%;animation-delay:-1s;width:40px" viewBox="0 0 60 200"><path d="M30 0c30 25-30 50 0 75s-30 50 0 75" fill="none" stroke="#a8782a" stroke-width="8" stroke-linecap="round"/></svg>
-    <svg class="glass l" viewBox="0 0 80 200"><use href="#flute"/></svg>
-    <svg class="glass r" viewBox="0 0 80 200"><use href="#flute"/></svg>
-    <svg width="0" height="0" style="position:absolute">
-      <defs>
-        <linearGradient id="champ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6a3"/><stop offset="1" stop-color="#c98a1e"/></linearGradient>
-        <g id="flute">
-          <path d="M18 10 L62 10 L56 105 Q40 125 24 105Z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
-          <path d="M21 40 L59 40 L55 104 Q40 121 25 104Z" fill="url(#champ)" opacity=".92"/>
-          <rect x="21" y="38" width="38" height="5" rx="2" fill="#fff6d8" opacity=".9"/>
-          <circle class="bubble" cx="34" cy="100" r="2" fill="#fff"/><circle class="bubble" cx="44" cy="96" r="1.6" fill="#fff" style="animation-delay:.6s"/>
-          <circle class="bubble" cx="39" cy="104" r="1.8" fill="#fff" style="animation-delay:1.2s"/><circle class="bubble" cx="48" cy="100" r="1.3" fill="#fff" style="animation-delay:1.8s"/>
-          <rect x="38" y="118" width="4" height="66" fill="rgba(255,255,255,.5)"/>
-          <ellipse cx="40" cy="188" rx="22" ry="6" fill="rgba(255,255,255,.35)"/>
-          <path d="M24 16 L28 95" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/>
-        </g>
-      </defs>
-    </svg>
-    <div class="balloon k" style="left:-2%;width:150px;height:150px;bottom:-30px"></div>
-    <div class="balloon g" style="left:8%;width:120px;height:120px;animation-delay:-1.5s"></div>
-    <div class="balloon g" style="right:-3%;width:170px;height:170px;bottom:-20px;animation-delay:-3s"></div>
-    <div class="balloon k" style="right:10%;width:110px;height:110px;animation-delay:-4s"></div>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="mark" href="#">New Year <b>’27</b></a>
+    <nav><a class="t" href="#details">Details</a><a class="t" href="#gasten">Gasten</a><a class="t" href="#vragen">Contact</a><a class="btn" href="#rsvp">RSVP</a></nav>
   </div>
-  <div class="hero-in">
-    <p class="kicker">YOU'RE INVITED TO OUR</p>
-    <h1 class="title" aria-label="New Year"><span class="ln" data-split>NEW</span><span class="ln" data-split>YEAR</span></h1>
-    <p class="party">Party</p>
-    <p class="tag">LET'S WELCOME THE NEW YEAR TOGETHER!</p>
-    <div class="facts">
-      <div><small>Datum</small><b>31 DEC</b></div>
-      <div><small>Tijd</small><b>20:00</b></div>
-      <div><small>Locatie</small><span>Viandenstraat 7<br>5224&nbsp;VW ’s&#8209;Hertogenbosch</span></div>
-    </div>
-    <div class="cd" aria-label="Aftellen tot het feest">
-      <div><b id="cdD">–</b><small>dagen</small></div><div><b id="cdH">–</b><small>uur</small></div>
-      <div><b id="cdM">–</b><small>min</small></div><div><b id="cdS">–</b><small>sec</small></div>
-    </div>
-    <div class="cta"><a class="btn" href="#rsvp">Laat weten of je komt</a>
-    <p class="going" id="going"></p></div>
-  </div>
-  <p class="tap" aria-hidden="true">tik op het scherm voor vuurwerk ✦</p>
 </header>
 
-<!-- ============ TICKER ============ -->
+<!-- Hero -->
 <style>
-.ticker{overflow:hidden;border-block:1px solid var(--gold3);background:linear-gradient(90deg,#1a1308,#2a1d0b,#1a1308);padding:12px 0;position:relative;z-index:3}
-.ticker div{display:flex;gap:40px;width:max-content;animation:marq 22s linear infinite;font-family:Anton,sans-serif;font-size:22px;letter-spacing:.06em;color:var(--gold2);white-space:nowrap}
-.ticker span{flex:none}
-@keyframes marq{to{transform:translateX(-50%)}}
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:96px 0 48px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(600px circle at var(--sx,50%) var(--sy,40%),rgba(214,191,143,.13),transparent 60%),radial-gradient(ellipse 80% 60% at 50% 110%,rgba(214,191,143,.10),transparent 70%)}
+#bubbles{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero .wrap{width:100%}
+.kick{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:clamp(8px,2vw,20px)}
+.kick span{font-size:14px;color:var(--mute)}
+.yr{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,3vw,40px);position:relative}
+.odo{display:inline-flex;font:800 clamp(120px,min(31vw,40svh),420px)/1 var(--serif);font-variation-settings:"opsz" 96;letter-spacing:-.02em;height:1em;overflow:hidden}
+.odo .col{display:flex;flex-direction:column;transition:transform 2.2s var(--ease)}
+.odo .col span{display:block;height:1em;line-height:1em;text-align:center;background:linear-gradient(180deg,#f6ead0 0%,var(--champ) 45%,#9c8457 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.party{position:absolute;left:50%;bottom:-.18em;transform:translateX(-50%) rotate(-6deg);font:400 clamp(60px,min(13vw,17svh),170px)/1 var(--script);color:var(--cream);white-space:nowrap;text-shadow:0 6px 40px rgba(0,0,0,.6);clip-path:inset(0 100% 0 0);transition:clip-path 1.8s var(--ease) 1.9s}
+.loaded .party{clip-path:inset(-20% -10% -20% 0)}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end;margin-top:clamp(40px,7svh,80px)}
+.when{font:400 clamp(21px,2.2vw,28px)/1.3 var(--serif);margin:0;max-width:30ch}
+.when em{color:var(--champ);font-style:italic}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.cd div{padding:14px 0 0}
+.cd div+div{padding-left:16px;border-left:1px solid var(--line)}
+.cd b{display:block;height:1.1em;overflow:hidden;font:500 clamp(34px,4.4vw,56px)/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.cd b i{display:block;font-style:normal}
+.cd b i.tick{animation:tick .6s var(--ease)}
+@keyframes tick{from{transform:translateY(-100%);opacity:0}}
+.cd small{color:var(--mute);font-size:13px}
+.going{margin:16px 0 0;color:var(--mute);font-size:14px;min-height:1.6em}
+.going b{color:var(--champ2);font-weight:600}
+@media(max-width:820px){.hero-foot{grid-template-columns:1fr}.party{bottom:-.25em}}
+@media(max-width:420px){.cta{flex-wrap:nowrap;gap:8px}.cta .btn{padding:0 18px;font-size:14px}}
 </style>
-<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
-
-<!-- ============ RSVP ============ -->
-<style>
-.band{position:relative;padding:clamp(48px,7vw,96px) 0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(231,184,90,.12),transparent 70%),#0d0a06}
-h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(40px,6vw,60px);line-height:1.05;margin:0 0 8px;letter-spacing:.01em;text-align:center}
-.sub{color:var(--muted);margin:0 0 30px;text-align:center;font-size:17px}
-.card{position:relative;max-width:580px;margin:0 auto;background:linear-gradient(160deg,#1d160c,#110d08 60%);border-radius:24px;padding:clamp(22px,4vw,38px);box-shadow:0 40px 80px -30px rgba(0,0,0,.9);transform-style:preserve-3d;transition:transform .2s ease-out}
-.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a,0deg),var(--gold3),var(--gold2),#fff6d8,var(--gold),var(--gold3),#3a2e18,var(--gold3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:border 6s linear infinite;pointer-events:none}
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes border{to{--a:360deg}}
-.field{margin:0 0 20px}
-.field>label,.legend{display:block;font-weight:600;margin:0 0 8px;font-size:17px}
-input[type=text],textarea{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:#0b0805;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;min-height:50px;transition:border-color .2s,box-shadow .2s}
-input[type=text]:disabled{opacity:.45}
-input[type=text]:focus,textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 4px rgba(231,184,90,.15),0 0 24px rgba(231,184,90,.2)}
-textarea{min-height:84px;resize:vertical}
-.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.choices{position:relative}
-.choices label{display:grid;place-items:center;text-align:center;gap:2px;min-height:86px;padding:10px 6px;border:1.5px solid var(--line);border-radius:16px;cursor:pointer;font-weight:700;font-size:17px;background:#0b0805;transition:transform .2s,border-color .2s,background .2s}
-.choices label:hover{transform:translateY(-3px);border-color:var(--gold3)}
-.choices label i{font-style:normal;font-size:26px;line-height:1;transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
-.choices label small{font-weight:400;color:var(--muted);font-size:13px}
-.choices input:checked+label{border-color:var(--gold);background:linear-gradient(180deg,rgba(231,184,90,.25),rgba(231,184,90,.05));color:var(--gold2);transform:translateY(-3px);box-shadow:0 10px 30px -10px rgba(231,184,90,.6)}
-.choices input:checked+label i{transform:scale(1.35) rotate(-8deg)}
-.choices input:focus-visible+label{outline:2px solid var(--gold2);outline-offset:2px}
-.stepper{display:flex;align-items:center;gap:14px}
-.stepper button{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--gold3);background:transparent;color:var(--gold2);font:700 24px/1 Barlow,system-ui,sans-serif;cursor:pointer;transition:transform .15s,background .2s}
-.stepper button:hover{background:rgba(231,184,90,.12)}.stepper button:active{transform:scale(.9)}
-.stepper output{font-family:Anton,sans-serif;font-size:36px;min-width:48px;text-align:center;color:var(--gold2)}
-.stepper output.bump{animation:bump .35s ease}
-@keyframes bump{40%{transform:scale(1.4)}}
-.people{display:flex;gap:4px;flex-wrap:wrap}
-.people svg{width:22px;height:22px;fill:var(--gold);animation:popIn .35s cubic-bezier(.2,1.6,.4,1)}
-@keyframes popIn{from{transform:scale(0)}}
-.extra{display:grid;gap:8px;margin:14px 0 0}
-.extra .xrow{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);animation:fadeUp .4s both}
-.extra .xrow>span:first-child{flex:none;width:64px}
-.bring{display:flex;flex-wrap:wrap;gap:8px}
-.bring span{position:relative;display:inline-flex}
-.bring input,.choices input{position:absolute;left:50%;top:50%;width:1px;height:1px;opacity:0;pointer-events:none}
-.bring label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-weight:600;background:#0b0805;transition:transform .2s,border-color .2s,background .2s}
-.bring label:hover{transform:translateY(-2px);border-color:var(--gold3)}
-.bring input:checked+label{border-color:var(--gold);color:var(--gold2);background:rgba(231,184,90,.15);transform:scale(1.05)}
-.bring input:focus-visible+label{outline:2px solid var(--gold2);outline-offset:2px}
-.taken{font-size:14px;color:var(--muted);margin:10px 0 0}
-.namerow{display:flex;gap:8px;align-items:center}
-.namerow input[type=text]{flex:1}
-.seg{display:inline-flex;flex:none;border:1.5px solid var(--line);border-radius:999px;padding:3px;background:#0b0805}
-.seg input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
-.seg label{display:grid;place-items:center;min-width:44px;height:40px;padding:0 10px;border-radius:999px;cursor:pointer;font-weight:700;font-size:15px;color:var(--muted);transition:background .2s,color .2s,transform .2s}
-.seg label:hover{color:var(--ink)}
-.seg input:checked+label{background:linear-gradient(180deg,var(--gold2),var(--gold3));color:#1a1206;transform:scale(1.05)}
-.seg input:focus-visible+label{outline:2px solid var(--gold2);outline-offset:2px}
-.seg{position:relative}
-.extra .namerow{flex:1 1 220px}
-.err{color:var(--no);font-size:14px;margin:6px 0 0;min-height:1em}
-.shake{animation:shake .4s}
-@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.thanks{text-align:center}
-.thanks .big{font-family:"Great Vibes",cursive;font-size:72px;line-height:1;margin:0 0 10px;color:#fbf6ec;text-shadow:0 0 30px rgba(255,217,138,.7);animation:zoomIn .8s cubic-bezier(.2,1.5,.4,1)}
-@keyframes zoomIn{from{transform:scale(.3) rotate(-10deg);opacity:0}}
-.demo{max-width:580px;margin:0 auto 18px;font-size:14px;color:#1a1206;background:var(--gold);border-radius:12px;padding:10px 14px}
-</style>
-<section class="band" id="rsvp">
+<section class="hero" id="hero">
+  <canvas id="bubbles" aria-hidden="true"></canvas>
   <div class="wrap">
-    <h2 class="reveal"><span class="gold">Kom je ook?</span></h2>
-    <p class="sub reveal">Laat het even weten, dan weet ik hoeveel mensen ik kan verwachten.</p>
-    <p class="demo hidden" id="demoNote">Demo-modus: er is nog geen opslag gekoppeld, dus antwoorden blijven alleen in deze browser. In de README staat hoe je de Google Sheet koppelt.</p>
-
-    <form class="card reveal" id="form" novalidate>
-      <div class="field">
-        <label for="name">Je naam</label>
-        <div class="namerow"><input type="text" id="name" autocomplete="name" maxlength="60" placeholder="Voor- en achternaam" required>
-        <span class="seg" role="radiogroup" aria-label="Jij bent"><input type="radio" name="g0" id="g0m" value="m"><label for="g0m" title="Man">M</label><input type="radio" name="g0" id="g0v" value="v"><label for="g0v" title="Vrouw">V</label></span></div>
-        <p class="err" id="nameErr"></p>
+    <div class="kick rv"><span>You’re invited</span><span>Oud &amp; Nieuw · ’s-Hertogenbosch</span></div>
+    <h1 class="yr" aria-label="New Year Party 2027">
+      <span class="odo" id="odo" aria-hidden="true"></span>
+      <span class="party" aria-hidden="true">Party</span>
+    </h1>
+    <div class="hero-foot">
+      <div>
+        <p class="when" data-reveal>Donderdag <em>31 december</em>, vanaf 20:00 tot laat. Viandenstraat 7, ’s-Hertogenbosch.</p>
+        <div class="cta rv" style="--d:.3s"><a class="btn mag" href="#rsvp">Laat weten of je komt <span class="arr">→</span></a><a class="btn ghost mag" href="#details">Details</a></div>
+        <p class="going" id="going"></p>
       </div>
-      <div class="field" role="radiogroup" aria-labelledby="lgStatus">
-        <span class="legend" id="lgStatus">Kom je?</span>
-        <div class="choices" id="choices">
-          <input type="radio" name="status" id="sYes" value="ja"><label for="sYes"><i>🥂</i>Ja!<small>ik ben erbij</small></label>
-          <input type="radio" name="status" id="sMaybe" value="misschien"><label for="sMaybe"><i>🤔</i>Misschien<small>weet ik nog niet</small></label>
-          <input type="radio" name="status" id="sNo" value="nee"><label for="sNo"><i>😢</i>Nee<small>helaas</small></label>
-        </div>
-        <p class="err" id="statusErr"></p>
+      <div class="cd rv" style="--d:.45s" aria-label="Aftellen tot het feest">
+        <div><b><i id="cdD">00</i></b><small>dagen</small></div>
+        <div><b><i id="cdH">00</i></b><small>uur</small></div>
+        <div><b><i id="cdM">00</i></b><small>minuten</small></div>
+        <div><b><i id="cdS">00</i></b><small>seconden</small></div>
       </div>
-      <div class="field" id="countField">
-        <span class="legend">Met hoeveel personen? <small style="font-weight:400;color:var(--muted)">(jijzelf meegeteld)</small></span>
-        <div class="stepper">
-          <button type="button" id="minus" aria-label="Eén persoon minder">−</button>
-          <output id="count" aria-live="polite">1</output>
-          <button type="button" id="plus" aria-label="Eén persoon meer">+</button>
-          <div class="people" id="people" aria-hidden="true"></div>
-        </div>
-        <div class="extra" id="extra"></div>
-        <p class="err" id="extraErr"></p>
-      </div>
-      <div class="field" id="bringField">
-        <span class="legend">Neem je iets mee? <small style="font-weight:400;color:var(--muted)">(optioneel, meerdere mogelijk)</small></span>
-        <div class="bring" id="bring"></div>
-        <input type="text" id="bringNote" maxlength="120" placeholder="Wat precies? Bijv. 2 flessen prosecco, bitterballen" style="margin-top:10px" aria-label="Wat neem je precies mee?">
-        <p class="taken" id="taken"></p>
-      </div>
-      <div class="field">
-        <label for="note">Bericht <small style="font-weight:400;color:var(--muted)">(optioneel)</small></label>
-        <textarea id="note" maxlength="300" placeholder="Bijv. ik neem iets te drinken mee, of ik kom wat later"></textarea>
-      </div>
-      <button class="btn" type="submit" id="send" style="width:100%">Versturen ✦</button>
-      <p class="err" id="sendErr" role="alert"></p>
-    </form>
-
-    <div class="card thanks hidden" id="thanks" aria-live="polite">
-      <p class="big" id="thanksBig">Yes!</p>
-      <p id="thanksText" style="font-size:18px;margin:0 0 20px"></p>
-      <button class="btn ghost" type="button" id="edit">Antwoord aanpassen</button>
     </div>
   </div>
 </section>
 
-<!-- ============ WIE KOMT ER ============ -->
+<!-- Details -->
 <style>
-.wall{background:linear-gradient(180deg,#0d0a06,#120d07)}
-.meter{max-width:560px;margin:0 auto 30px;text-align:center}
-.meter b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(72px,14vw,120px);line-height:1;filter:drop-shadow(0 4px 0 #5a3d10)}
-.meter small{color:var(--muted);font-size:17px}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:860px;margin:0 auto}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 10px;border-radius:999px;background:linear-gradient(180deg,#221a0e,#140f08);border:1px solid var(--line);font-weight:600;opacity:0;transform:scale(.4) translateY(20px);animation:chip .6s cubic-bezier(.2,1.5,.4,1) forwards}
-.chip:hover{border-color:var(--gold);transform:translateY(-3px) scale(1.05)!important;transition:.2s}
-@keyframes chip{to{opacity:1;transform:none}}
-.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:16px;color:#1a1206;background:linear-gradient(135deg,var(--gold2),var(--gold3))}
-.chip .plus{color:var(--gold);font-size:14px}
-.chip{padding:8px 14px 8px 8px}
-.avs{display:inline-flex}
-.avs .av{width:42px;height:42px;font-size:20px;border:2px solid #140f08;animation:avPop .5s cubic-bezier(.2,1.6,.4,1) both}
-.avs .av+.av{margin-left:-10px}
-.avs .av.more{background:#2a2014;color:var(--gold2);font-family:Barlow,sans-serif;font-weight:700;font-size:15px}
-@keyframes avPop{from{transform:scale(0) rotate(-30deg)}}
-.chip:not(.maybe) .plus{display:none}
-.chip.maybe{border-style:dashed;opacity:.85}.chip.maybe .av{background:linear-gradient(135deg,#6b5a40,#2a2014);color:var(--gold2)}
-.none{color:var(--muted);text-align:center}
+.sec{padding:clamp(72px,11vw,150px) 0;position:relative}
+.h2{font:400 clamp(40px,6.2vw,84px)/1.02 var(--serif);letter-spacing:-.015em;margin:0 0 clamp(36px,5vw,64px);max-width:14ch}
+.h2 em{font-style:italic;color:var(--champ)}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.dcell{padding:28px 28px 8px 0}
+.dcell+.dcell{padding-left:28px;border-left:1px solid var(--line)}
+.dcell p.big{font:400 clamp(24px,2.4vw,30px)/1.25 var(--serif);margin:10px 0 16px}
+.tlink{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;text-decoration:none;color:var(--champ2);border-bottom:1px solid rgba(214,191,143,.4);padding-bottom:2px;transition:border-color .2s,gap .3s var(--ease);background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;padding:0 0 2px;font-family:var(--sans)}
+.tlink:hover{border-color:var(--champ2);gap:12px}
+.tl{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+@media(max-width:820px){.dgrid{grid-template-columns:1fr}.dcell,.dcell+.dcell{padding:24px 0;border-left:0;border-top:1px solid var(--line)}.dcell:first-child{border-top:0}}
 </style>
-<section class="band wall" id="wie">
+<section class="sec" id="details">
   <div class="wrap">
-    <h2 class="reveal"><span class="gold">Wie komt er?</span></h2>
-    <p class="sub reveal">Iedere bol is een gast. De lijst wordt vanzelf bijgewerkt.</p>
-    <div class="meter reveal"><b class="gold" id="bigCount">0</b><small id="bigLabel">gasten bevestigd</small></div>
-    <div class="chips" id="chips"></div>
+    <h2 class="h2" data-reveal>Eén avond, <em>één</em> jaarwisseling.</h2>
+    <div class="dgrid">
+      <div class="dcell rv"><span class="label">Wanneer</span><p class="big">Donderdag 31 december 2026<br>vanaf 20:00</p></div>
+      <div class="dcell rv" style="--d:.1s"><span class="label">Waar</span><p class="big">Viandenstraat 7<br>5224 VW ’s-Hertogenbosch</p>
+        <a class="tlink" href="https://www.google.com/maps/search/?api=1&amp;query=Viandenstraat+7+5224+VW+%27s-Hertogenbosch">Route plannen <span>→</span></a></div>
+      <div class="dcell rv" style="--d:.2s"><span class="label">In je agenda</span><p class="big">Zet de avond alvast vast.</p>
+        <div class="tl"><a class="tlink" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=New%20Year%20Party&amp;dates=20261231T190000Z/20270101T030000Z&amp;location=Viandenstraat%207%2C%205224%20VW%20%27s-Hertogenbosch">Google Agenda <span>→</span></a>
+        <button class="tlink" type="button" id="ics">Apple / Outlook (.ics) <span>↓</span></button></div></div>
+    </div>
   </div>
 </section>
 
-<!-- ============ HOST ============ -->
+<!-- RSVP card -->
 <style>
-.host{background:#0e0b07;border-top:1px solid var(--line)}
-.login{max-width:420px;margin:0 auto;display:flex;gap:10px}
-.login input{flex:1}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 20px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;animation:fadeUp .6s both}
-.stat:nth-child(2){animation-delay:.1s}.stat:nth-child(3){animation-delay:.2s}.stat:nth-child(4){animation-delay:.3s}
-.stat small{display:block;color:var(--muted);font-size:14px}
-.stat b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(36px,5vw,50px);line-height:1.1;font-variant-numeric:tabular-nums}
-.stat.main{border-color:var(--gold3);background:linear-gradient(180deg,rgba(231,184,90,.18),var(--panel))}
-.stat.main b{color:var(--gold2)}
-.stat em{font-style:normal;color:var(--muted);font-size:13px}
-.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:#221a0f;margin:0 0 22px}
-.bar i{display:block;height:100%;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
-.tab{min-height:42px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Barlow,system-ui,sans-serif;cursor:pointer}
-.tab[aria-pressed=true]{border-color:var(--gold);color:var(--gold2);background:rgba(231,184,90,.1)}
-.tools input{flex:1 1 180px;min-height:42px;padding:8px 12px}
+.rsvp{background:linear-gradient(180deg,var(--night),var(--night2))}
+.rsvp .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,48px)}
+.rsvp .head .h2{margin:0}
+.rsvp .head p{max-width:34ch;color:var(--mute);margin:0}
+.stage{perspective:2000px;max-width:760px;margin:0 auto}
+.card{display:grid;transform-style:preserve-3d;transition:transform 1.2s var(--ease)}
+.card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(28px,5vw,56px);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.2);position:relative}
+.face::after{content:"";position:absolute;inset:12px;border:1px solid var(--line2);border-radius:3px;pointer-events:none}
+.face.back{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:clamp(28px,4vw,44px)}
+.prog .bar{flex:1;height:1px;background:var(--line2);position:relative}
+.prog .bar i{position:absolute;left:0;top:-1px;height:3px;background:var(--ink);transition:width .7s var(--ease)}
+.prog span{font-size:13px;color:#6d6555;white-space:nowrap;font-variant-numeric:tabular-nums}
+.step{display:none}
+.step.on{display:block;animation:stepIn .7s var(--ease)}
+.step.back-in{animation:stepBack .7s var(--ease)}
+@keyframes stepIn{from{opacity:0;transform:translateX(40px)}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-40px)}}
+.q{font:400 clamp(30px,4.2vw,46px)/1.1 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+.q em{font-style:italic}
+.hint{color:#6d6555;margin:0 0 28px;font-size:15px}
+.ul{width:100%;border:0;border-bottom:1px solid rgba(22,19,14,.35);background:transparent;padding:10px 0 12px;font:400 clamp(22px,2.6vw,28px)/1.3 var(--serif);color:var(--ink);border-radius:0;transition:border-color .2s}
+.ul::placeholder{color:#a69d8b}
+.ul:focus{outline:none;border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+.ul.sm{font:400 18px/1.4 var(--sans)}
+textarea.ul{resize:vertical;min-height:96px;font:400 18px/1.5 var(--sans)}
+.seg{display:inline-flex;border:1px solid rgba(22,19,14,.25);border-radius:999px;padding:3px;gap:2px;flex:none}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.seg label{min-height:40px;padding:0 16px;display:grid;place-items:center;border-radius:999px;cursor:pointer;font-size:14px;font-weight:500;color:#5d564a;transition:background .25s,color .25s}
+.seg input:checked+label{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+.nrow{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.nrow .ul{flex:1 1 240px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;text-align:left;background:transparent;border:1px solid rgba(22,19,14,.2);border-radius:4px;padding:20px 22px;cursor:pointer;transition:border-color .25s,background .25s,transform .35s var(--ease)}
+.opt:hover{border-color:var(--ink);transform:translateX(4px)}
+.opt b{font:400 24px/1.2 var(--serif)}
+.opt small{color:#6d6555;font-size:14px}
+.opt i{font-style:normal;width:26px;height:26px;border-radius:50%;border:1px solid rgba(22,19,14,.35);flex:none;display:grid;place-items:center;transition:background .25s}
+.opt[aria-checked=true]{border-color:var(--ink);background:rgba(22,19,14,.04)}
+.opt[aria-checked=true] i{background:var(--ink)}
+.opt[aria-checked=true] i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--paper)}
+.counter{display:flex;align-items:center;gap:24px;margin-bottom:28px}
+.counter button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(22,19,14,.3);background:transparent;font-size:22px;cursor:pointer;transition:background .2s,color .2s}
+.counter button:hover{background:var(--ink);color:var(--paper)}
+.counter output{font:500 72px/1 var(--serif);min-width:1.2ch;text-align:center;font-variant-numeric:lining-nums}
+.counter output.pop{animation:pop .45s var(--ease)}
+@keyframes pop{40%{transform:translateY(-6px) scale(1.08)}}
+.xrow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:end;padding:6px 0;animation:stepIn .5s var(--ease)}
+.xrow>span:first-child{font-size:13px;color:#6d6555;padding-bottom:16px}
+.xrow .seg{align-self:end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.chips span{position:relative}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid rgba(22,19,14,.22);border-radius:999px;cursor:pointer;font-size:15px;transition:background .25s,color .25s,border-color .25s}
+.chips label:hover{border-color:var(--ink)}
+.chips input:checked+label{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+.taken{font-size:14px;color:#6d6555;margin:14px 0 0}
+.err{color:#a33a24;font-size:14px;min-height:1.4em;margin:10px 0 0}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line2)}
+.nav .backb{background:none;border:0;cursor:pointer;font-size:15px;color:#6d6555;padding:12px 0}
+.nav .backb:hover{color:var(--ink)}
+.sum{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid var(--line2)}
+.sum li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line2);font-size:15px}
+.sum li span{color:#6d6555}
+.sum li b{font-weight:500;text-align:right}
+.shake{animation:shake .45s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.back .thx{font:400 clamp(72px,10vw,120px)/1 var(--script);margin:0 0 6px}
+.back .ttl{font:400 clamp(26px,3vw,34px)/1.25 var(--serif);margin:0 auto 12px;max-width:22ch}
+.back p.t{color:#5d564a;margin:0 auto 28px;max-width:40ch}
+.back .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.demo{max-width:760px;margin:0 auto 16px;font-size:14px;color:var(--mute);border:1px dashed var(--line);border-radius:6px;padding:12px 16px}
+@media(max-width:560px){.xrow{grid-template-columns:minmax(0,1fr) auto}.xrow>span:first-child{grid-column:1/-1;padding:0}.nav .btn{flex:1}}
+</style>
+<section class="sec rsvp" id="rsvp">
+  <div class="wrap">
+    <div class="head"><h2 class="h2" data-reveal>Kom je <em>ook</em>?</h2><p class="rv">Een paar korte vragen, dan weet ik op hoeveel mensen ik kan rekenen. Je kunt je antwoord later altijd aanpassen.</p></div>
+    <p class="demo hidden" id="demoNote">Demo-modus: er is geen opslag gekoppeld, antwoorden blijven alleen in deze browser.</p>
+    <div class="stage rv">
+      <div class="card" id="card">
+        <form class="face front" id="form" novalidate>
+          <div class="prog"><div class="bar"><i id="progBar" style="width:20%"></i></div><span id="progTxt">1 / 5</span></div>
+
+          <div class="step on" data-step="name">
+            <h3 class="q">Wie mogen we <em>verwachten</em>?</h3>
+            <p class="hint">Je voor- en achternaam.</p>
+            <div class="nrow">
+              <input class="ul" id="name" autocomplete="name" maxlength="60" placeholder="Je naam" aria-label="Je naam">
+              <span class="seg" role="radiogroup" aria-label="Jij bent"><input type="radio" name="g0" id="g0m" value="m"><label for="g0m">Man</label><input type="radio" name="g0" id="g0v" value="v"><label for="g0v">Vrouw</label></span>
+            </div>
+            <p class="err" id="e-name"></p>
+          </div>
+
+          <div class="step" data-step="status">
+            <h3 class="q">Ben je <em>erbij</em>?</h3>
+            <p class="hint">Kies wat het beste past.</p>
+            <div class="opts" role="radiogroup" aria-label="Kom je?">
+              <button type="button" class="opt" role="radio" aria-checked="false" data-v="ja"><span><b>Ja, ik ben erbij</b><br><small>Reken maar op mij</small></span><i></i></button>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-v="misschien"><span><b>Misschien</b><br><small>Ik laat het nog weten</small></span><i></i></button>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-v="nee"><span><b>Nee, helaas</b><br><small>Volgende keer</small></span><i></i></button>
+            </div>
+            <p class="err" id="e-status"></p>
+          </div>
+
+          <div class="step" data-step="count">
+            <h3 class="q">Met <em>hoeveel</em> kom je?</h3>
+            <p class="hint">Jijzelf meegeteld. Vul de naam in van iedereen die je meeneemt.</p>
+            <div class="counter"><button type="button" id="minus" aria-label="Eén persoon minder">−</button><output id="count" aria-live="polite">1</output><button type="button" id="plus" aria-label="Eén persoon meer">+</button></div>
+            <div id="extra"></div>
+            <p class="err" id="e-count"></p>
+          </div>
+
+          <div class="step" data-step="bring">
+            <h3 class="q">Neem je iets <em>mee</em>?</h3>
+            <p class="hint">Optioneel, meerdere keuzes mogelijk.</p>
+            <div class="chips" id="bring"></div>
+            <input class="ul sm" id="bringNote" maxlength="120" placeholder="Wat precies? Bijvoorbeeld twee flessen prosecco" aria-label="Wat neem je precies mee?">
+            <p class="taken" id="taken"></p>
+          </div>
+
+          <div class="step" data-step="note">
+            <h3 class="q">Nog iets <em>kwijt</em>?</h3>
+            <p class="hint">Een bericht is optioneel. Controleer daarna je antwoord.</p>
+            <textarea class="ul" id="note" maxlength="300" placeholder="Bijvoorbeeld: ik kom wat later"></textarea>
+            <ul class="sum" id="sum" style="margin-top:28px"></ul>
+            <p class="err" id="e-send" role="alert"></p>
+          </div>
+
+          <div class="nav"><button type="button" class="backb" id="prev">← Terug</button><button type="submit" class="btn dark" id="next">Volgende <span class="arr">→</span></button></div>
+        </form>
+
+        <div class="face back" id="thanks" aria-live="polite">
+          <p class="thx" id="thx">Dank je</p>
+          <p class="ttl" id="thxTitle"></p>
+          <p class="t" id="thxText"></p>
+          <div class="row"><button class="btn dark" type="button" id="edit">Antwoord aanpassen</button><a class="btn ghost" style="color:var(--ink);box-shadow:inset 0 0 0 1px rgba(22,19,14,.3)" href="#details">In je agenda</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Guests -->
+<style>
+.gtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:36px}
+.gtop .h2{margin:0}
+.gnum{text-align:right}
+.gnum b{display:block;font:500 clamp(80px,12vw,160px)/.9 var(--serif);color:var(--champ);font-variant-numeric:lining-nums tabular-nums}
+.gnum span{color:var(--mute);font-size:14px}
+.wall{display:flex;flex-wrap:wrap;gap:14px 22px}
+.grp{display:inline-flex;align-items:center;opacity:0;transform:translateY(16px);animation:gIn .8s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes gIn{to{opacity:1;transform:none}}
+.tok{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:500 24px/1 var(--serif);color:var(--cream);background:var(--night2);box-shadow:inset 0 0 0 1px rgba(214,191,143,.55);transition:transform .4s var(--ease)}
+.tok+.tok{margin-left:-12px}
+.grp:hover .tok{transform:translateY(-4px)}
+.grp:hover .tok+.tok{margin-left:-8px}
+.tok.more{font:500 14px/1 var(--sans);color:var(--champ)}
+.grp.maybe .tok{box-shadow:inset 0 0 0 1px rgba(239,231,215,.25);color:var(--mute);border:1px dashed rgba(239,231,215,.25)}
+.legend{display:flex;gap:24px;margin-top:32px;color:var(--mute);font-size:13px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(214,191,143,.7)}
+.legend i.m{box-shadow:none;border:1px dashed rgba(239,231,215,.35)}
+.empty{color:var(--mute);font:italic 400 24px/1.3 var(--serif)}
+.brought{margin-top:40px;color:var(--mute);font-size:15px}
+.brought b{color:var(--cream);font-weight:500}
+@media(max-width:640px){.gtop{grid-template-columns:1fr}.gnum{text-align:left}}
+</style>
+<section class="sec" id="gasten">
+  <div class="wrap">
+    <div class="gtop"><h2 class="h2" data-reveal>Wie er <em>komen</em>.</h2><div class="gnum rv"><b id="bigCount">0</b><span id="bigLabel">gasten bevestigd</span></div></div>
+    <div class="wall" id="wall"></div>
+    <div class="legend rv"><span><i></i>Komt</span><span><i class="m"></i>Misschien</span></div>
+    <p class="brought" id="brought"></p>
+  </div>
+</section>
+
+<!-- Contact -->
+<style>
+.contact{border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.ccell{padding:32px 32px 32px 0;display:flex;flex-direction:column;gap:6px}
+.ccell+.ccell{padding-left:32px;border-left:1px solid var(--line)}
+.ccell h3{font:400 clamp(36px,4.4vw,56px)/1 var(--serif);margin:8px 0 6px}
+.ccell .tel{font:400 22px/1.3 var(--sans);font-variant-numeric:tabular-nums;color:var(--cream);text-decoration:none;margin-bottom:14px;white-space:nowrap}
+.ccell .tl2{display:flex;gap:24px;flex-wrap:wrap}
+@media(max-width:700px){.cgrid{grid-template-columns:1fr}.ccell,.ccell+.ccell{padding:28px 0;border-left:0}.ccell+.ccell{border-top:1px solid var(--line)}}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute2);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--mute);text-decoration:none}
+footer a:hover{color:var(--cream)}
+</style>
+<section class="sec contact" id="vragen">
+  <div class="wrap">
+    <h2 class="h2" data-reveal>Vragen? <em>App</em> gerust.</h2>
+    <div class="cgrid">
+      <div class="ccell rv"><span class="label">Organisatie</span><h3>Felix</h3><a class="tel" href="tel:+31630576736">06 30 57 67 36</a>
+        <div class="tl2"><a class="tlink" href="https://wa.me/31630576736">WhatsApp <span>→</span></a><a class="tlink" href="tel:+31630576736">Bellen <span>→</span></a></div></div>
+      <div class="ccell rv" style="--d:.1s"><span class="label">Organisatie</span><h3>Yassine</h3><a class="tel" href="tel:+31645545511">06 45 54 55 11</a>
+        <div class="tl2"><a class="tlink" href="https://wa.me/31645545511">WhatsApp <span>→</span></a><a class="tlink" href="tel:+31645545511">Bellen <span>→</span></a></div></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>31.12.2026 · Viandenstraat 7, ’s-Hertogenbosch</span><span><a href="#host">Organisator</a> · Gemaakt door FKM Design</span></div></footer>
+
+<!-- Overlay panels: host + ratio -->
+<style>
+.panel{position:fixed;inset:0;z-index:80;background:var(--night);overflow:auto;animation:panelIn .6s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(24px)}}
+.panel .wrap{padding-top:28px;padding-bottom:80px}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(32px,5vw,56px)}
+.ptop .btn{min-height:40px;padding:0 18px;font-size:14px}
+.ph{font:400 clamp(40px,6vw,72px)/1 var(--serif);margin:0 0 12px}
+.ph em{font-style:italic;color:var(--champ)}
+.login{display:flex;gap:10px;max-width:420px;margin-top:28px}
+.login input{flex:1;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--cream);font:400 24px/1.3 var(--serif);padding:8px 0;letter-spacing:.2em}
+.login input:focus{outline:none;border-color:var(--champ)}
+.perr{color:#e0866f;font-size:14px;min-height:1.4em;margin:10px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:28px}
+.stat{padding:20px 20px 20px 0}
+.stat+.stat{padding-left:20px;border-left:1px solid var(--line)}
+.stat b{display:block;font:500 clamp(44px,5vw,68px)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;margin:6px 0}
+.stat.main b{color:var(--champ)}
+.stat em{font-style:normal;color:var(--mute);font-size:13px}
+.bar3{display:flex;height:4px;background:var(--line);margin-bottom:32px}
+.bar3 i{height:100%;transition:width 1.2s var(--ease)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.tab{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px;color:var(--mute);transition:all .2s}
+.tab[aria-pressed=true]{border-color:var(--champ);color:var(--champ2)}
+.tools input{flex:1 1 200px;min-height:40px;background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 16px;color:var(--cream);font:400 14px var(--sans)}
+.tools .btn{min-height:40px;padding:0 16px;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;color:var(--muted);font-weight:600;font-size:13px;border-bottom:1px solid var(--line);padding:8px 10px}
-td{border-bottom:1px solid #241c10;padding:11px 10px;vertical-align:top}
-tbody tr{animation:rowIn .45s both}
-@keyframes rowIn{from{opacity:0;transform:translateX(-20px)}}
-td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pill{display:inline-block;padding:3px 11px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
-.p-ja{background:rgba(127,207,139,.16);color:var(--ok)}.p-misschien{background:rgba(231,184,90,.16);color:var(--maybe)}.p-nee{background:rgba(224,120,106,.16);color:var(--no)}
-.empty{color:var(--muted);text-align:center;padding:24px}
-@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){table{font-size:14px}thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid #241c10}td{border:0;padding:2px 0}td.n{text-align:left}td.n::before{content:"Personen: ";color:var(--muted)}}
-.sub-names{display:block;color:var(--muted);font-size:14px;font-weight:400}
-h3{font-family:Anton,sans-serif;font-weight:400;font-size:30px;margin:44px 0 6px;color:var(--gold2)}
-.report{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0 0}
-.rcat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;animation:fadeUp .5s both}
-.rcat header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;font-weight:700;font-size:17px}
-.rcat header b{font-family:Anton,sans-serif;font-weight:400;font-size:26px;color:var(--gold2)}
-.rcat ul{margin:0;padding:0;list-style:none}
-.rcat li{padding:6px 0;border-top:1px solid #241c10;font-size:15px}
-.rcat li small{display:block;color:var(--muted)}
-.rcat.emptycat{opacity:.55}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{animation:gIn .6s var(--ease) both}
+td .nm{font:400 20px/1.2 var(--serif)}
+td .sub{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.p-ja{background:rgba(214,191,143,.16);color:var(--champ2)}.p-misschien{box-shadow:inset 0 0 0 1px rgba(239,231,215,.3);color:var(--cream)}.p-nee{color:var(--mute)}
+.ph3{font:400 32px/1.1 var(--serif);margin:56px 0 18px}
+.report{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));border-top:1px solid var(--line)}
+.rcat{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
+.rcat header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.rcat header b{font:500 32px/1 var(--serif);color:var(--champ)}
+.rcat ul{list-style:none;margin:0;padding:0;font-size:14px}
+.rcat li{padding:5px 0}
+.rcat li small{display:block;color:var(--mute)}
+.rcat.off{opacity:.45}
+.rg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ring{position:relative;width:min(340px,80vw);aspect-ratio:1;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bgc{stroke:var(--line)}
+.ring .vc{stroke:var(--champ);transition:stroke-dasharray 1.6s var(--ease);stroke-linecap:round}
+.ring .mc{stroke:#8fa3b5;transition:stroke-dasharray 1.6s var(--ease),stroke-dashoffset 1.6s var(--ease);stroke-linecap:round}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font:500 clamp(52px,7vw,76px)/1 var(--serif);white-space:nowrap}
+.ring small{color:var(--mute);font-size:13px;margin-top:6px}
+.rrow{display:grid;grid-template-columns:14px minmax(0,1fr) auto auto;gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.rrow:first-child{border-top:1px solid var(--line)}
+.rrow i{width:10px;height:10px;border-radius:50%}
+.rrow span{font:400 24px/1 var(--serif)}
+.rrow b{font:500 44px/1 var(--serif);font-variant-numeric:tabular-nums}
+.rrow em{font-style:normal;color:var(--mute);min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+.rnote{color:var(--mute);font-size:14px;margin-top:16px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){padding-left:0;border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.rg{grid-template-columns:1fr}}
+@media(max-width:600px){thead{display:none}tbody tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 0}td.n{text-align:left}td.n::before{content:"Personen: ";color:var(--mute)}}
 @media print{
-  #fx,.hero,.ticker,#rsvp,#wie,footer,.tools,.login,.sub,#pinErr{display:none!important}
-  body,.host,.band{background:#fff!important;color:#000}
-  .host{display:block!important;padding:0}.gold{color:#000!important;-webkit-text-fill-color:#000;background:none}
-  .stat,.rcat{background:#fff!important;border-color:#bbb;animation:none}.stat b,.rcat header b,h3{color:#000!important}
-  td,th{border-color:#ccc;color:#000}.sub-names,.rcat li small,.stat em{color:#444}
-  tbody tr{animation:none}
+  body>*:not(#host){display:none!important}.grain{display:none}
+  #host{position:static;background:#fff;color:#000;animation:none}.ptop,.tools,.login{display:none!important}
+  .ph em,.stat.main b,.rcat header b{color:#000}td,th,.stat,.stats,.rcat,.report{border-color:#ccc!important}.sub,.stat em,.rcat li small,th{color:#555!important}tbody tr{animation:none}
 }
-footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px;border-top:1px solid var(--line);background:#080604}
 </style>
-<section class="band host hidden" id="host">
+<section class="panel hidden" id="host" aria-label="Gastenlijst">
   <div class="wrap">
-    <h2><span class="gold">Gastenlijst</span></h2>
-    <p class="sub">Alleen voor de organisator. Vul je pincode in om alles te zien, ook wie misschien of niet komt.</p>
-    <form class="login" id="loginForm">
-      <input type="text" id="pin" inputmode="numeric" autocomplete="off" placeholder="Pincode" aria-label="Pincode">
-      <button class="btn" type="submit">Bekijk</button>
-    </form>
-    <p class="err" id="pinErr" style="text-align:center"></p>
-    <div id="dash" class="hidden">
+    <div class="ptop"><a class="mark" href="#">New Year <b>’27</b></a><a class="btn ghost" href="#">Sluiten</a></div>
+    <h2 class="ph">De <em>gastenlijst</em></h2>
+    <p class="label">Alleen voor de organisatie.</p>
+    <form class="login" id="loginForm"><input id="pin" inputmode="numeric" autocomplete="off" placeholder="Pincode" aria-label="Pincode"><button class="btn" type="submit">Open</button></form>
+    <p class="perr" id="pinErr"></p>
+    <div id="dash" class="hidden" style="margin-top:32px">
       <div class="stats">
-        <div class="stat main"><small>Verwacht aantal</small><b id="stExp">0</b><em>ja + helft van misschien</em></div>
-        <div class="stat"><small>Zeker (personen)</small><b id="stYes" style="color:var(--ok)">0</b><em id="stYesR"></em></div>
-        <div class="stat"><small>Misschien (personen)</small><b id="stMaybe" style="color:var(--maybe)">0</b><em id="stMaybeR"></em></div>
-        <div class="stat"><small>Komen niet</small><b id="stNo" style="color:var(--no)">0</b><em id="stNoR"></em></div>
+        <div class="stat main"><span class="label">Verwacht</span><b id="stExp">0</b><em>zeker + helft van misschien</em></div>
+        <div class="stat"><span class="label">Zeker</span><b id="stYes">0</b><em id="stYesR"></em></div>
+        <div class="stat"><span class="label">Misschien</span><b id="stMaybe">0</b><em id="stMaybeR"></em></div>
+        <div class="stat"><span class="label">Komen niet</span><b id="stNo">0</b><em id="stNoR"></em></div>
       </div>
-      <div class="bar" id="bar" aria-hidden="true"><i style="width:0;background:var(--ok)"></i><i style="width:0;background:var(--maybe)"></i><i style="width:0;background:var(--no)"></i></div>
+      <div class="bar3" id="bar"><i style="width:0;background:var(--champ)"></i><i style="width:0;background:rgba(239,231,215,.45)"></i><i style="width:0;background:rgba(239,231,215,.15)"></i></div>
       <div class="tools">
-        <button class="tab" data-f="alle" aria-pressed="true">Alle</button>
-        <button class="tab" data-f="ja" aria-pressed="false">Ja</button>
-        <button class="tab" data-f="misschien" aria-pressed="false">Misschien</button>
-        <button class="tab" data-f="nee" aria-pressed="false">Nee</button>
-        <input type="text" id="q" placeholder="Zoek op naam" aria-label="Zoek op naam">
-        <button class="btn ghost" type="button" id="refresh" style="min-height:42px;padding:8px 16px">Vernieuwen</button>
-        <button class="btn ghost" type="button" id="copy" style="min-height:42px;padding:8px 16px">Kopieer rapport</button>
-        <button class="btn ghost" type="button" id="print" style="min-height:42px;padding:8px 16px">Print / PDF</button>
+        <button class="tab" data-f="alle" aria-pressed="true">Alle</button><button class="tab" data-f="ja" aria-pressed="false">Ja</button><button class="tab" data-f="misschien" aria-pressed="false">Misschien</button><button class="tab" data-f="nee" aria-pressed="false">Nee</button>
+        <input id="q" placeholder="Zoek op naam" aria-label="Zoek op naam">
+        <button class="btn ghost" type="button" id="refresh">Vernieuwen</button><button class="btn ghost" type="button" id="copy">Kopieer rapport</button><button class="btn ghost" type="button" id="print">Print / PDF</button>
       </div>
-      <table>
-        <thead><tr><th>Naam &amp; meegenomen gasten</th><th>Status</th><th style="text-align:right">Personen</th><th>Neemt mee</th><th>Bericht</th><th>Laatst gewijzigd</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-      <h3>Meeneem-rapport</h3>
-      <p class="sub" style="text-align:left;margin:0" id="reportSub"></p>
-      <div class="report" id="report"></div>
+      <table><thead><tr><th>Naam en gasten</th><th>Status</th><th style="text-align:right">Pers.</th><th>Neemt mee</th><th>Bericht</th><th>Gewijzigd</th></tr></thead><tbody id="rows"></tbody></table>
+      <h3 class="ph3">Meeneem-rapport</h3>
+      <p class="label" id="reportSub"></p>
+      <div class="report" id="report" style="margin-top:16px"></div>
     </div>
   </div>
 </section>
 
-<!-- ============ VRAGEN ============ -->
-<style>
-.contact{background:linear-gradient(180deg,#120d07,#0b0906)}
-.people-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:720px;margin:0 auto}
-.pc{position:relative;background:linear-gradient(160deg,#1d160c,#110d08 60%);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center;transition:transform .3s cubic-bezier(.2,1.4,.4,1),border-color .3s}
-.pc:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--gold3)}
-.pc .av{width:64px;height:64px;font-size:30px;margin:0 auto 10px;animation:pulseAv 2.6s ease-in-out infinite}
-@keyframes pulseAv{50%{box-shadow:0 0 0 10px rgba(231,184,90,.12),0 0 30px rgba(231,184,90,.4)}}
-.pc b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:28px;color:var(--gold2)}
-.pc .tel{display:block;font-size:19px;font-weight:600;margin:2px 0 14px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pc .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.pc .acts .btn{padding:12px 18px;min-height:46px;font-size:15px}
-@media(max-width:560px){.people-c{grid-template-columns:1fr}}
-</style>
-<section class="band contact" id="vragen">
+<section class="panel hidden" id="ratio" aria-label="Verhouding man vrouw">
   <div class="wrap">
-    <h2 class="reveal"><span class="gold">Vragen?</span></h2>
-    <p class="sub reveal">Bel of app gerust.</p>
-    <div class="people-c reveal">
-      <div class="pc"><span class="av">F</span><b>Felix</b><span class="tel">06 30 57 67 36</span>
-        <div class="acts"><a class="btn" href="https://wa.me/31630576736">WhatsApp</a><a class="btn ghost" href="tel:+31630576736">Bellen</a></div></div>
-      <div class="pc"><span class="av">Y</span><b>Yassine</b><span class="tel">06 45 54 55 11</span>
-        <div class="acts"><a class="btn" href="https://wa.me/31645545511">WhatsApp</a><a class="btn ghost" href="tel:+31645545511">Bellen</a></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ RATIO ============ -->
-<style>
-.ratio{background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(231,184,90,.14),transparent 70%),#0d0a06;border-top:1px solid var(--line)}
-.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;max-width:860px;margin:0 auto}
-.donut{position:relative;width:min(300px,70vw);aspect-ratio:1;margin:0 auto;border-radius:50%;background:conic-gradient(var(--v) 0 calc(var(--p,0)*1%),var(--m) 0 100%);transition:--p 1.4s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 60px rgba(231,184,90,.25);animation:spinIn 1.4s cubic-bezier(.2,.8,.2,1)}
-@property --p{syntax:"<number>";inherits:false;initial-value:0}
-@keyframes spinIn{from{transform:rotate(-180deg) scale(.6);opacity:0}}
-.donut::after{content:"";position:absolute;inset:18%;border-radius:50%;background:#0d0a06;box-shadow:inset 0 0 30px rgba(0,0,0,.8)}
-.donut div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1}
-.donut b{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(40px,8vw,58px);line-height:1;color:var(--ink);white-space:nowrap}
-.donut small{color:var(--muted);font-size:14px}
-.ratio{--v:#ff8fb3;--m:#6fb7ff}
-.rrow{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--panel);margin:0 0 12px;animation:fadeUp .6s both}
-.rrow:nth-child(2){animation-delay:.12s}
-.rrow i{width:16px;height:16px;border-radius:50%;flex:none}
-.rrow span{flex:1;font-weight:600;font-size:17px}
-.rrow b{font-family:Anton,sans-serif;font-weight:400;font-size:34px;font-variant-numeric:tabular-nums}
-.rrow em{font-style:normal;color:var(--muted);font-size:15px;min-width:60px;text-align:right;font-variant-numeric:tabular-nums}
-.rbar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:#221a0f;margin:16px 0 8px}
-.rbar i{height:100%;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.rnote{color:var(--muted);font-size:14px;margin:4px 0 0}
-@media(max-width:700px){.rgrid{grid-template-columns:1fr}}
-</style>
-<section class="band ratio hidden" id="ratio">
-  <div class="wrap">
-    <h2><span class="gold">Man / vrouw</span></h2>
-    <p class="sub">Alleen met pincode.</p>
-    <form class="login" id="rLogin">
-      <input type="text" id="rPin" inputmode="numeric" autocomplete="off" placeholder="Pincode" aria-label="Pincode">
-      <button class="btn" type="submit">Bekijk</button>
-    </form>
-    <p class="err" id="rErr" style="text-align:center"></p>
-    <div id="rDash" class="hidden">
-      <div class="tools" style="justify-content:center;margin-bottom:24px">
-        <button class="tab" data-r="ja" aria-pressed="true">Zeker</button>
-        <button class="tab" data-r="alle" aria-pressed="false">Zeker + misschien</button>
-        <button class="btn ghost" type="button" id="rRefresh" style="min-height:42px;padding:8px 16px">Vernieuwen</button>
-      </div>
-      <div class="rgrid">
-        <div class="donut" id="donut"><div><b id="rRatio">0 : 0</b><small>vrouw : man</small></div></div>
+    <div class="ptop"><a class="mark" href="#">New Year <b>’27</b></a><a class="btn ghost" href="#">Sluiten</a></div>
+    <h2 class="ph">Man <em>&amp;</em> vrouw</h2>
+    <p class="label">Alleen met pincode.</p>
+    <form class="login" id="rLogin"><input id="rPin" inputmode="numeric" autocomplete="off" placeholder="Pincode" aria-label="Pincode"><button class="btn" type="submit">Open</button></form>
+    <p class="perr" id="rErr"></p>
+    <div id="rDash" class="hidden" style="margin-top:32px">
+      <div class="tools"><button class="tab" data-r="ja" aria-pressed="true">Zeker</button><button class="tab" data-r="alle" aria-pressed="false">Zeker + misschien</button><button class="btn ghost" type="button" id="rRefresh">Vernieuwen</button></div>
+      <div class="rg" style="margin-top:24px">
+        <div class="ring"><svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="vc" id="vc" cx="60" cy="60" r="52" stroke-dasharray="0 400"/><circle class="mc" id="mc" cx="60" cy="60" r="52" stroke-dasharray="0 400"/></svg><div><b id="rRatio">0 : 0</b><small>vrouw : man</small></div></div>
         <div>
-          <div class="rrow"><i style="background:var(--v)"></i><span>Vrouwen</span><b id="rV">0</b><em id="rVp">0%</em></div>
-          <div class="rrow"><i style="background:var(--m)"></i><span>Mannen</span><b id="rM">0</b><em id="rMp">0%</em></div>
-          <div class="rbar"><i id="rbV" style="width:0;background:var(--v)"></i><i id="rbM" style="width:0;background:var(--m)"></i></div>
+          <div class="rrow"><i style="background:var(--champ)"></i><span>Vrouwen</span><b id="rV">0</b><em id="rVp">0%</em></div>
+          <div class="rrow"><i style="background:#8fa3b5"></i><span>Mannen</span><b id="rM">0</b><em id="rMp">0%</em></div>
           <p class="rnote" id="rNote"></p>
         </div>
       </div>
@@ -479,350 +481,377 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px;bor
   </div>
 </section>
 
-<footer>31 december · 20:00 · Viandenstraat 7, ’s-Hertogenbosch &nbsp;·&nbsp; <a href="#host" style="color:var(--muted)">organisator</a> &nbsp;·&nbsp; Gemaakt door FKM Design</footer>
+<canvas id="confetti" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:85" aria-hidden="true"></canvas>
 
 <script>
 {
-/* ====== ZET HIER JE GOOGLE APPS SCRIPT URL (eindigt op /exec) ====== */
+/* ====== Instellingen ====== */
 const API_URL = "https://script.google.com/macros/s/AKfycbxjkgFgOf-ZpLpJlFRx2LgKB81isFcIlny8fSFYh5ocGnsnQHqLCneXnFFcvvDe7ejowg/exec";
 const PARTY = new Date(2026, 11, 31, 20, 0, 0);
+const BRING = [["drinken","Drinken"],["hapjes","Hapjes"],["oliebollen","Oliebollen"],["toetje","Toetje"],["vuurwerk","Vuurwerk"],["muziek","Muziek / speaker"],["anders","Iets anders"],["niets","Niets, ik heb al meegelegd"]];
+
 const DEMO = !API_URL;
-const RM = false; /* animaties altijd aan, ook als het apparaat "minder beweging" heeft ingesteld */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const arr = v => Array.isArray(v) ? v : String(v || "").split(/\s*[;,]\s*/).filter(Boolean);
+const bringLabel = k => (BRING.find(b => b[0] === k) || [k, k])[1];
+const ini = x => String(x || "").trim().charAt(0).toUpperCase() || "?";
 const store = {
   get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
   set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 };
-/* Categorieën voor "Neem je iets mee?" – pas gerust aan */
-const BRING = [["drinken","🍾 Drinken"],["hapjes","🍢 Hapjes"],["oliebollen","🍩 Oliebollen"],["toetje","🍰 Toetje"],["vuurwerk","🎆 Vuurwerk"],["muziek","🎶 Muziek / speaker"],["anders","✨ Iets anders"],["niets","🙌 Niets, ik heb al meegelegd"]];
-const bringLabel = k => (BRING.find(b => b[0] === k) || [k, k])[1];
-const arr = v => Array.isArray(v) ? v : String(v || "").split(/\s*[;,]\s*/).filter(Boolean);
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
 
-/* ---------- title letters ---------- */
-let delay = 0.35;
-document.querySelectorAll("[data-split]").forEach(el => {
-  el.innerHTML = [...el.textContent].map(c => `<span class="ch gold" style="animation-delay:${(delay += 0.09).toFixed(2)}s">${c}</span>`).join("");
+/* ---------- reveal: words slide up, blocks fade up ---------- */
+document.querySelectorAll("[data-reveal]").forEach(el => {
+  let i = 0;
+  const walk = node => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const parts = n.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        parts.forEach(p => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+          const w = document.createElement("span"); w.className = "w";
+          const s = document.createElement("span"); s.textContent = p; s.style.setProperty("--d", (i++ * 0.05) + "s");
+          w.appendChild(s); frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+  };
+  walk(el);
 });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15, rootMargin:"0px 0px -5% 0px"});
+document.querySelectorAll("[data-reveal],.rv").forEach(el => io.observe(el));
 
-/* ---------- ticker ---------- */
-const tickTxt = ["HAPPY NEW YEAR 2027","✦","31.12","✦","20:00","✦","’S-HERTOGENBOSCH","✦","SEE YOU THERE!","✦"];
-$("tick").innerHTML = [...tickTxt, ...tickTxt, ...tickTxt, ...tickTxt].map(t => `<span>${t}</span>`).join("");
+/* ---------- top bar ---------- */
+const onScroll = () => $("top").classList.toggle("scrolled", scrollY > 40);
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* ---------- odometer 2026 → 2027 ---------- */
+const odo = $("odo");
+const cols = [
+  {seq:"012", to:2}, {seq:"01234567890", to:10}, {seq:"012", to:2}, {seq:"012345678901234567", to:16, then:17}
+];
+odo.innerHTML = cols.map(c => `<span class="col">${[...c.seq].map(d => `<span>${d}</span>`).join("")}</span>`).join("");
+const colEls = [...odo.children];
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  document.body.classList.add("loaded");
+  colEls.forEach((el, i) => { el.style.transitionDelay = (i * 0.12) + "s"; el.style.transform = `translateY(-${cols[i].to}em)`; });
+  setTimeout(() => {
+    const last = colEls[3];
+    last.style.transition = "transform 1s cubic-bezier(.34,1.56,.64,1)"; last.style.transitionDelay = "0s";
+    last.style.transform = `translateY(-${cols[3].then}em)`;
+  }, 3000);
+}));
+
+/* ---------- hero light + bubbles ---------- */
+const hero = $("hero");
+if (fine) hero.addEventListener("pointermove", e => {
+  const r = hero.getBoundingClientRect();
+  hero.style.setProperty("--sx", ((e.clientX - r.left) / r.width * 100) + "%");
+  hero.style.setProperty("--sy", ((e.clientY - r.top) / r.height * 100) + "%");
+});
+const bc = $("bubbles"), bx = bc.getContext("2d");
+let BW = 0, BH = 0, heroOn = true;
+const DPR = Math.min(2, devicePixelRatio || 1);
+const sizeB = () => { BW = hero.clientWidth; BH = hero.clientHeight; bc.width = BW * DPR; bc.height = BH * DPR; bx.setTransform(DPR,0,0,DPR,0,0); };
+sizeB(); addEventListener("resize", sizeB);
+const bub = Array.from({length: 46}, () => ({x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 2.2, v: 0.08 + Math.random() * 0.3, p: Math.random() * 6.28, a: 0.15 + Math.random() * 0.45}));
+new IntersectionObserver(e => heroOn = e[0].isIntersecting).observe(hero);
+const bubbleFrame = () => {
+  if (heroOn) {
+    bx.clearRect(0, 0, BW, BH);
+    for (const b of bub) {
+      b.y -= b.v / BH * 1.6; b.p += 0.02;
+      if (b.y < -0.02) { b.y = 1.02; b.x = Math.random(); }
+      const x = b.x * BW + Math.sin(b.p) * 6, y = b.y * BH;
+      bx.beginPath(); bx.arc(x, y, b.r, 0, 6.283);
+      bx.strokeStyle = `rgba(236,220,180,${b.a})`; bx.lineWidth = 0.8; bx.stroke();
+      if (b.r > 2) { bx.fillStyle = `rgba(236,220,180,${b.a * 0.25})`; bx.fill(); }
+    }
+  }
+  requestAnimationFrame(bubbleFrame);
+};
+requestAnimationFrame(bubbleFrame);
+
+/* ---------- magnetic buttons ---------- */
+if (fine) document.querySelectorAll(".mag").forEach(b => {
+  b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.setProperty("--mx", ((e.clientX - r.left - r.width/2) * 0.18) + "px"); b.style.setProperty("--my", ((e.clientY - r.top - r.height/2) * 0.3) + "px"); });
+  b.addEventListener("pointerleave", () => { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
+});
 
 /* ---------- countdown ---------- */
-const prev = {};
-function setNum(id, v){ const el = $(id); if (prev[id] !== v) { el.textContent = v; el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip"); prev[id] = v; } }
-function tick(){
-  let s = Math.max(0, Math.floor((PARTY - new Date())/1000));
-  const d = Math.floor(s/86400); s%=86400; const h=Math.floor(s/3600); s%=3600; const m=Math.floor(s/60); s%=60;
-  setNum("cdD", String(d)); setNum("cdH", String(h).padStart(2,"0")); setNum("cdM", String(m).padStart(2,"0")); setNum("cdS", String(s).padStart(2,"0"));
-}
+const last = {};
+const put = (id, v) => { if (last[id] === v) return; last[id] = v; const el = $(id); el.textContent = v; el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); };
+const tick = () => {
+  let s = Math.max(0, Math.floor((PARTY - new Date()) / 1000));
+  const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60;
+  put("cdD", String(d).padStart(2, "0")); put("cdH", String(h).padStart(2, "0")); put("cdM", String(m).padStart(2, "0")); put("cdS", String(s).padStart(2, "0"));
+};
 tick(); setInterval(tick, 1000);
 
-/* ---------- fireworks + glitter + confetti (canvas) ---------- */
-const cv = $("fx"), cx = cv.getContext("2d");
-let W, H, DPR = Math.min(2, devicePixelRatio || 1);
-const resize = () => { W = innerWidth; H = innerHeight; cv.width = W*DPR; cv.height = H*DPR; cx.setTransform(DPR,0,0,DPR,0,0); };
-resize(); addEventListener("resize", resize);
-const COLS = ["#ffd98a","#e7b85a","#fff6d8","#ffffff","#f3cf7c","#ffb347"];
-const rockets = [], sparks = [], glitter = [], confetti = [];
-const rnd = (a,b) => a + Math.random()*(b-a);
-for (let i = 0; i < 70; i++) glitter.push({x:rnd(0,1), y:rnd(0,1), r:rnd(.6,2), v:rnd(.0003,.0012), p:rnd(0,6.28)});
-function launch(x, y){
-  rockets.push({x: x ?? rnd(W*.15, W*.85), y: H, tx: y ?? rnd(H*.12, H*.42), vy: -rnd(9,13), c: COLS[Math.floor(Math.random()*COLS.length)]});
-}
-function explode(x, y, c){
-  const n = Math.floor(rnd(55, 95)), ring = Math.random() < .3, sp = rnd(2.5, 5);
-  for (let i = 0; i < n; i++) {
-    const a = (i/n)*Math.PI*2 + rnd(-.05,.05), s = ring ? sp : rnd(.6, sp);
-    sparks.push({x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s, life: 1, d: rnd(.008,.016), c: Math.random()<.25 ? "#fff" : c, tw: Math.random()<.3});
-  }
-}
-function confettiBurst(x, y, n = 160){
-  for (let i = 0; i < n; i++) {
-    const a = rnd(-Math.PI*.95, -Math.PI*.05);
-    const s = rnd(6, 16);
-    confetti.push({x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s, w: rnd(6,11), h: rnd(3,6), r: rnd(0,6), vr: rnd(-.3,.3), c: COLS[i % COLS.length], life: 1});
-  }
-}
-let heroVisible = true;
-new IntersectionObserver(e => heroVisible = e[0].isIntersecting, {threshold:.15}).observe($("hero"));
-let last = 0;
-function frame(t){
-  cx.clearRect(0, 0, W, H);
-  if (heroVisible && t - last > rnd(700, 1500)) { launch(); last = t; }
-  // glitter
-  for (const g of glitter) {
-    g.y += g.v; if (g.y > 1) g.y = 0; g.p += .05;
-    cx.globalAlpha = .25 + .55*Math.abs(Math.sin(g.p));
-    cx.fillStyle = "#ffd98a"; cx.beginPath(); cx.arc(g.x*W, g.y*H, g.r, 0, 7); cx.fill();
-  }
-  cx.globalAlpha = 1;
-  // rockets
-  for (let i = rockets.length - 1; i >= 0; i--) {
-    const r = rockets[i]; r.y += r.vy; r.vy *= .985;
-    cx.fillStyle = r.c; cx.beginPath(); cx.arc(r.x, r.y, 2.4, 0, 7); cx.fill();
-    for (let k = 1; k < 6; k++) { cx.globalAlpha = .5 - k*.08; cx.beginPath(); cx.arc(r.x + rnd(-1,1), r.y - r.vy*k*.6, 1.6, 0, 7); cx.fill(); }
-    cx.globalAlpha = 1;
-    if (r.y <= r.tx || r.vy > -2) { explode(r.x, r.y, r.c); rockets.splice(i, 1); }
-  }
-  // sparks
-  cx.globalCompositeOperation = "lighter";
-  for (let i = sparks.length - 1; i >= 0; i--) {
-    const s = sparks[i]; s.vx *= .975; s.vy = s.vy*.975 + .045; s.x += s.vx; s.y += s.vy; s.life -= s.d;
-    if (s.life <= 0) { sparks.splice(i, 1); continue; }
-    cx.globalAlpha = s.tw ? s.life*(Math.random()<.5 ? 1 : .2) : s.life;
-    cx.fillStyle = s.c; cx.beginPath(); cx.arc(s.x, s.y, 1.9*s.life + .5, 0, 7); cx.fill();
-  }
-  cx.globalCompositeOperation = "source-over";
-  // confetti
-  for (let i = confetti.length - 1; i >= 0; i--) {
-    const c = confetti[i]; c.vx *= .985; c.vy = c.vy*.985 + .28; c.x += c.vx; c.y += c.vy; c.r += c.vr; c.life -= .004;
-    if (c.y > H + 20 || c.life <= 0) { confetti.splice(i, 1); continue; }
-    cx.globalAlpha = Math.min(1, c.life*2);
-    cx.save(); cx.translate(c.x, c.y); cx.rotate(c.r); cx.scale(1, Math.cos(c.r*2));
-    cx.fillStyle = c.c; cx.fillRect(-c.w/2, -c.h/2, c.w, c.h); cx.restore();
-  }
-  cx.globalAlpha = 1;
-  requestAnimationFrame(frame);
-}
-if (!RM) {
-  requestAnimationFrame(frame);
-  $("hero").addEventListener("pointerdown", e => { if (!e.target.closest("a,button")) { launch(e.clientX, e.clientY); } });
-  setTimeout(() => { launch(W*.25); launch(W*.75); launch(W*.5); }, 900);
-}
-function celebrate(){
-  if (RM) return;
-  confettiBurst(W*.15, H); confettiBurst(W*.85, H); confettiBurst(W*.5, H, 100);
-  for (let i = 0; i < 6; i++) setTimeout(() => { const x = rnd(W*.15, W*.85); rockets.push({x, y:H, tx:rnd(H*.1,H*.4), vy:-rnd(10,14), c:COLS[i%COLS.length]}); }, i*220);
-}
-
-/* ---------- scroll reveal + tilt ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-if (!RM && matchMedia("(hover:hover)").matches) document.querySelectorAll(".card").forEach(c => {
-  c.addEventListener("pointermove", e => { const b = c.getBoundingClientRect(); const x = (e.clientX-b.left)/b.width-.5, y = (e.clientY-b.top)/b.height-.5; c.style.transform = `perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`; });
-  c.addEventListener("pointerleave", () => c.style.transform = "");
-});
+/* ---------- calendar file ---------- */
+$("ics").onclick = () => {
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//FKM Design//New Year Party//NL","BEGIN:VEVENT","UID:nyp-2026@felix073.github.io","DTSTAMP:20261207T000000Z","DTSTART:20261231T190000Z","DTEND:20270101T030000Z","SUMMARY:New Year Party","LOCATION:Viandenstraat 7\\, 5224 VW 's-Hertogenbosch","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"})); a.download = "new-year-party.ics"; document.body.appendChild(a); a.click(); a.remove();
+};
 
 /* ---------- count-up ---------- */
-function countUp(el, to){
+const countUp = (el, to) => {
   const from = Number(el.dataset.v || 0); el.dataset.v = to;
-  if (RM || from === to) { el.textContent = to; return; }
-  const t0 = performance.now(), dur = 1100;
-  const step = t => { const p = Math.min(1, (t-t0)/dur), e = 1 - Math.pow(1-p, 3); el.textContent = Math.round(from + (to-from)*e); if (p < 1) requestAnimationFrame(step); };
+  if (from === to) { el.textContent = to; return; }
+  const t0 = performance.now(), dur = 1200;
+  const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = Math.round(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
-}
+};
 
-/* ---------- API (Google Apps Script) of demo ---------- */
-function ratioCount(all){
+/* ---------- confetti (paper strips) ---------- */
+const cc = $("confetti"), cx = cc.getContext("2d");
+let strips = [], cRun = false;
+const sizeC = () => { cc.width = innerWidth * DPR; cc.height = innerHeight * DPR; cx.setTransform(DPR,0,0,DPR,0,0); };
+sizeC(); addEventListener("resize", sizeC);
+const confetti = () => {
+  const cols = ["#d6bf8f","#ecdcb4","#f2ecdf","#9c8457"];
+  for (let i = 0; i < 140; i++) {
+    const left = i % 2 === 0, a = left ? -Math.PI/2 + 0.55 + Math.random() * 0.35 : -Math.PI/2 - 0.55 - Math.random() * 0.35, sp = 9 + Math.random() * 9;
+    strips.push({x: left ? -10 : innerWidth + 10, y: innerHeight * 0.75, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, w: 4 + Math.random() * 4, h: 10 + Math.random() * 12, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, c: cols[i % 4], life: 1});
+  }
+  if (!cRun) { cRun = true; requestAnimationFrame(cFrame); }
+};
+const cFrame = () => {
+  cx.clearRect(0, 0, innerWidth, innerHeight);
+  strips = strips.filter(s => s.life > 0 && s.y < innerHeight + 40);
+  for (const s of strips) {
+    s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.22; s.x += s.vx; s.y += s.vy; s.r += s.vr; s.life -= 0.004;
+    cx.save(); cx.translate(s.x, s.y); cx.rotate(s.r); cx.scale(Math.cos(s.r * 2), 1); cx.globalAlpha = Math.min(1, s.life * 2);
+    cx.fillStyle = s.c; cx.fillRect(-s.w/2, -s.h/2, s.w, s.h); cx.restore();
+  }
+  if (strips.length) requestAnimationFrame(cFrame); else { cRun = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
+};
+
+/* ---------- API ---------- */
+const ratioCount = all => {
   const c = {ja:{m:0,v:0,o:0}, misschien:{m:0,v:0,o:0}};
   all.forEach(r => { if (!c[r.status]) return; [r.gender, ...arr(r.extraGender)].slice(0, Math.max(1, r.count || 1)).forEach(g => c[r.status][g === "m" || g === "v" ? g : "o"]++); });
   return c;
-}
+};
 async function api(action, payload){
   if (DEMO) {
     const all = store.get("rsvp_demo_db") || [];
-    if (action === "save") {
-      const i = all.findIndex(r => r.id === payload.id);
-      const row = {...payload, updated: new Date().toISOString()};
-      if (i >= 0) all[i] = row; else all.push(row);
-      store.set("rsvp_demo_db", all); return {ok:true};
-    }
-    if (action === "stats") {
-      const yes = all.filter(r => r.status === "ja"), bring = {};
-      all.filter(r => r.status !== "nee").forEach(r => arr(r.bring).forEach(b => bring[b] = (bring[b] || 0) + 1));
-      return {ok:true, people: yes.reduce((a,r) => a + r.count, 0), bring, guests: all.filter(r => r.status !== "nee").map(r => ({i:String(r.name).trim().charAt(0).toUpperCase(), x:arr(r.extra).map(e => String(e).trim().charAt(0).toUpperCase()), count:r.count, status:r.status}))};
-    }
-    if (action === "list") return payload.pin === "demo" ? {ok:true, rows: all} : {ok:false, error:"Verkeerde pincode (in demo-modus: demo)"};
-    if (action === "ratio") return payload.pin === "demo" ? {ok:true, ...ratioCount(all)} : {ok:false, error:"Verkeerde pincode (in demo-modus: demo)"};
+    if (action === "save") { const i = all.findIndex(r => r.id === payload.id); const row = {...payload, updated: new Date().toISOString()}; if (i >= 0) all[i] = row; else all.push(row); store.set("rsvp_demo_db", all); return {ok:true}; }
+    if (action === "stats") { const bring = {}; all.filter(r => r.status !== "nee").forEach(r => arr(r.bring).forEach(b => bring[b] = (bring[b] || 0) + 1)); return {ok:true, people: all.filter(r => r.status === "ja").reduce((a,r) => a + r.count, 0), bring, guests: all.filter(r => r.status !== "nee").map(r => ({i: ini(r.name), x: arr(r.extra).map(ini), count: r.count, status: r.status}))}; }
+    if (action === "list") return payload.pin === "demo" ? {ok:true, rows: all} : {ok:false};
+    if (action === "ratio") return payload.pin === "demo" ? {ok:true, ...ratioCount(all)} : {ok:false};
   }
-  if (action === "save") {
-    const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({action:"save", ...payload})});
-    return r.json();
-  }
-  const url = API_URL + "?action=" + action + (payload && payload.pin ? "&pin=" + encodeURIComponent(payload.pin) : "");
-  const r = await fetch(url); return r.json();
+  if (action === "save") { const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({action:"save", ...payload})}); return r.json(); }
+  const r = await fetch(API_URL + "?action=" + action + (payload && payload.pin ? "&pin=" + encodeURIComponent(payload.pin) : "")); return r.json();
 }
 
-/* ---------- public guest wall ---------- */
-let shown = "";
+/* ---------- guests ---------- */
+let shownKey = "", takenTxt = "";
 async function loadGuests(){
   try {
     const r = await api("stats"); if (!r.ok) return;
     const people = r.people || 0;
-    $("going").innerHTML = people ? `<b>${esc(people)}</b> ${people === 1 ? "persoon komt" : "personen komen"} al` : "";
+    $("going").innerHTML = people ? `<b>${esc(people)}</b> ${people === 1 ? "gast heeft" : "gasten hebben"} al bevestigd` : "";
     countUp($("bigCount"), people);
     $("bigLabel").textContent = people === 1 ? "gast bevestigd" : "gasten bevestigd";
     const b = r.bring || {}, bk = Object.keys(b).filter(k => b[k] > 0 && k !== "niets");
-    $("taken").textContent = bk.length ? "Wordt al meegenomen: " + bk.map(k => `${bringLabel(k).replace(/^\S+\s/, "")} (${b[k]}×)`).join(", ") : "";
+    takenTxt = bk.length ? bk.map(k => `${bringLabel(k)} (${b[k]}×)`).join(" · ") : "";
+    $("taken").textContent = takenTxt ? "Al toegezegd: " + takenTxt : "";
+    $("brought").innerHTML = takenTxt ? `Al toegezegd: <b>${esc(takenTxt)}</b>` : "";
     const guests = (r.guests || []).slice().sort((a,b) => (a.status === "ja" ? 0 : 1) - (b.status === "ja" ? 0 : 1));
-    const key = JSON.stringify(guests);
-    if (key === shown) return; shown = key;
-    $("chips").innerHTML = guests.length ? guests.map((g,i) => {
-      const ini = x => String(x || "").trim().charAt(0).toUpperCase() || "?";
-      const me1 = g.i || ini(g.name), ex = (g.x || arr(g.extra).map(ini));
-      const more = Math.max(0, Number(g.count || 1) - 1 - ex.length);
-      const avs = [me1, ...ex].map((c, k) => `<span class="av" style="animation-delay:${(i*0.07 + k*0.08).toFixed(2)}s">${esc(c)}</span>`).join("") + (more ? `<span class="av more">+${esc(more)}</span>` : "");
-      return `<span class="chip ${g.status === "misschien" ? "maybe" : ""}" style="animation-delay:${(i*0.07).toFixed(2)}s"><span class="avs">${avs}</span>${g.status === "misschien" ? '<span class="plus">misschien</span>' : ""}</span>`;
-    }).join("") : `<p class="none">Nog niemand. Wees de eerste! 🥂</p>`;
+    const key = JSON.stringify(guests); if (key === shownKey) return; shownKey = key;
+    $("wall").innerHTML = guests.length ? guests.map((g, i) => {
+      const me1 = g.i || ini(g.name), ex = g.x || arr(g.extra).map(ini), more = Math.max(0, Number(g.count || 1) - 1 - ex.length);
+      return `<span class="grp ${g.status === "misschien" ? "maybe" : ""}" style="--d:${(i * 0.06).toFixed(2)}s">${[me1, ...ex].map(c => `<span class="tok">${esc(c)}</span>`).join("")}${more ? `<span class="tok more">+${esc(more)}</span>` : ""}</span>`;
+    }).join("") : `<p class="empty">Nog niemand. Wees de eerste.</p>`;
   } catch(e){}
 }
 
-/* ---------- form ---------- */
-let count = 1;
+/* ---------- RSVP flow ---------- */
 const me = store.get("rsvp_me") || {};
 if (!me.id) me.id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
-const person = '<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.5"/><path d="M3 22c0-5 4-8.5 9-8.5s9 3.5 9 8.5z"/></svg>';
-$("bring").innerHTML = BRING.map(([k,l]) => `<span><input type="checkbox" id="b-${k}" value="${k}"><label for="b-${k}">${l}</label></span>`).join("");
+let status = me.status || "", count = Math.max(1, me.count || 1), cur = 0;
+const ALL = ["name","status","count","bring","note"];
+const flow = () => status === "nee" ? ["name","status","note"] : ALL;
+const stepEl = k => document.querySelector(`.step[data-step="${k}"]`);
+const gOf = i => (document.querySelector(`input[name=g${i}]:checked`) || {}).value || "";
+const extraNames = () => [...document.querySelectorAll("#extra .ul")].map(i => i.value.trim());
+const extraGenders = () => Array.from({length: count - 1}, (_, i) => gOf(i + 1));
+const seg = (i, val) => `<span class="seg" role="radiogroup" aria-label="Gast ${i + 1}"><input type="radio" name="g${i}" id="g${i}m" value="m"${val === "m" ? " checked" : ""}><label for="g${i}m">Man</label><input type="radio" name="g${i}" id="g${i}v" value="v"${val === "v" ? " checked" : ""}><label for="g${i}v">Vrouw</label></span>`;
+const renderExtra = (names, genders) => {
+  const n = names || extraNames(), g = genders || extraGenders();
+  $("extra").innerHTML = Array.from({length: count - 1}, (_, i) => `<div class="xrow"><span>Gast ${i + 2}</span><input class="ul sm" maxlength="60" placeholder="Naam" aria-label="Naam gast ${i + 2}" value="${esc(n[i] || "")}">${seg(i + 1, g[i])}</div>`).join("");
+};
+const setCount = n => { const names = extraNames(), g = extraGenders(); count = Math.min(10, Math.max(1, n)); const o = $("count"); o.textContent = count; o.classList.remove("pop"); void o.offsetWidth; o.classList.add("pop"); renderExtra(names, g); $("e-count").textContent = ""; };
+$("extra").addEventListener("change", () => { if ($("e-count").textContent && !extraGenders().some(x => !x) && !extraNames().some(x => !x)) $("e-count").textContent = ""; });
+$("minus").onclick = () => setCount(count - 1);
+$("plus").onclick = () => setCount(count + 1);
+$("bring").innerHTML = BRING.map(([k,l]) => `<span><input type="checkbox" id="b-${k}" value="${k}"><label for="b-${k}">${esc(l)}</label></span>`).join("");
 $("bring").addEventListener("change", e => {
-  const t = e.target; if (!t.checked) return;
+  const t = e.target; if (!t.checked) { $("bringNote").disabled = $("b-niets").checked; return; }
   if (t.value === "niets") { document.querySelectorAll("#bring input").forEach(c => { if (c !== t) c.checked = false; }); $("bringNote").value = ""; }
   else $("b-niets").checked = false;
   $("bringNote").disabled = $("b-niets").checked;
 });
-const extraNames = () => [...document.querySelectorAll("#extra input[type=text]")].map(i => i.value.trim());
-const gOf = i => (document.querySelector(`input[name=g${i}]:checked`) || {}).value || "";
-const extraGenders = () => Array.from({length: count - 1}, (_, i) => gOf(i + 1));
-const seg = (i, val) => `<span class="seg" role="radiogroup" aria-label="Man of vrouw"><input type="radio" name="g${i}" id="g${i}m" value="m"${val === "m" ? " checked" : ""}><label for="g${i}m" title="Man">M</label><input type="radio" name="g${i}" id="g${i}v" value="v"${val === "v" ? " checked" : ""}><label for="g${i}v" title="Vrouw">V</label></span>`;
-const setCount = (n, names, genders) => {
-  const keep = names || extraNames(), keepG = genders || (document.querySelector("#extra") ? extraGenders() : []);
-  count = Math.min(10, Math.max(1, n)); const o = $("count"); o.textContent = count;
-  o.classList.remove("bump"); void o.offsetWidth; o.classList.add("bump");
-  $("people").innerHTML = person.repeat(count);
-  $("extra").innerHTML = Array.from({length: count - 1}, (_, i) =>
-    `<div class="xrow"><span>Gast ${i + 2}</span><span class="namerow"><input type="text" maxlength="60" placeholder="Naam van wie je meeneemt" aria-label="Naam gast ${i + 2}" value="${esc(keep[i] || "")}">${seg(i + 1, keepG[i])}</span></div>`).join("");
-  $("extraErr").textContent = "";
-};
-$("minus").onclick = () => setCount(count - 1);
-$("plus").onclick = () => setCount(count + 1);
-const status = () => (document.querySelector('input[name=status]:checked') || {}).value;
-document.querySelectorAll('input[name=status]').forEach(r => r.addEventListener("change", () => {
-  $("countField").classList.toggle("hidden", status() === "nee"); $("bringField").classList.toggle("hidden", status() === "nee"); $("statusErr").textContent = "";
-  if (status() === "ja" && !RM) { const b = r.nextElementSibling.getBoundingClientRect(); confettiBurst(b.left + b.width/2, b.top + b.height/2, 40); }
+document.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+  status = b.dataset.v; document.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-checked", x === b)); $("e-status").textContent = "";
+  setTimeout(() => go(1), 280);
 }));
-function fillFromMe(){
-  if (me.name) $("name").value = me.name;
-  if (me.status) { const el = document.querySelector('input[name=status][value="'+me.status+'"]'); if (el) el.checked = true; }
-  setCount(me.count || 1, arr(me.extra), arr(me.extraGender));
-  if (me.gender) { const g = $("g0" + me.gender); if (g) g.checked = true; }
-  if (me.note) $("note").value = me.note;
-  if (me.bringNote) $("bringNote").value = me.bringNote;
-  arr(me.bring).forEach(k => { const c = $("b-" + k); if (c) c.checked = true; });
-  $("bringNote").disabled = $("b-niets").checked;
-  $("countField").classList.toggle("hidden", me.status === "nee");
-  $("bringField").classList.toggle("hidden", me.status === "nee");
-}
-function showThanks(){
-  const first = String(me.name).split(" ")[0];
-  $("thanksBig").textContent = me.status === "ja" ? "Yes!" : me.status === "misschien" ? "Oké!" : "Jammer!";
-  $("thanksText").textContent = me.status === "ja" ? `Top, ${first}! Je staat op de lijst met ${me.count} ${me.count===1?"persoon":"personen"}. Tot 31 december! 🥂`
-    : me.status === "misschien" ? `Dank je, ${first}. Laat het nog even weten zodra je het zeker weet.`
-    : `Bedankt dat je het laat weten, ${first}. Een fijne jaarwisseling!`;
-  $("form").classList.add("hidden"); $("thanks").classList.remove("hidden");
-}
-$("edit").onclick = () => { fillFromMe(); $("thanks").classList.add("hidden"); $("form").classList.remove("hidden"); $("form").classList.add("in"); $("name").focus(); };
-function shake(el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+const shake = el => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); };
+const showStep = (dir) => {
+  const f = flow(), key = f[cur];
+  document.querySelectorAll(".step").forEach(s => s.classList.remove("on","back-in"));
+  const el = stepEl(key); el.classList.add("on"); if (dir < 0) el.classList.add("back-in");
+  $("progBar").style.width = ((cur + 1) / f.length * 100) + "%";
+  $("progTxt").textContent = `${cur + 1} / ${f.length}`;
+  $("prev").style.visibility = cur === 0 ? "hidden" : "visible";
+  const lastStep = cur === f.length - 1;
+  $("next").innerHTML = lastStep ? "Verstuur antwoord <span class=\"arr\">→</span>" : "Volgende <span class=\"arr\">→</span>";
+  $("next").style.display = key === "status" ? "none" : "";
+  if (key === "note") renderSummary();
+  if (key === "name") setTimeout(() => $("name").focus({preventScroll:true}), 300);
+};
+const valid = key => {
+  if (key === "name") {
+    const ok = $("name").value.trim(), g = gOf(0);
+    $("e-name").textContent = !ok ? "Vul je naam in." : !g ? "Kies Man of Vrouw." : "";
+    if (!ok || !g) shake($("form").querySelector('[data-step="name"] .nrow'));
+    return ok && g;
+  }
+  if (key === "status") { if (!status) { $("e-status").textContent = "Kies een antwoord."; return false; } return true; }
+  if (key === "count") {
+    const n = extraNames(), g = extraGenders();
+    const msg = n.some(x => !x) ? "Vul de naam in van iedereen die je meeneemt." : g.some(x => !x) ? "Kies Man of Vrouw bij iedere gast." : "";
+    $("e-count").textContent = msg; if (msg) shake($("extra")); return !msg;
+  }
+  return true;
+};
+const go = dir => {
+  const f = flow();
+  if (dir > 0 && !valid(f[cur])) return;
+  cur = Math.min(f.length - 1, Math.max(0, cur + dir));
+  showStep(dir);
+  const top = $("card").getBoundingClientRect().top;
+  if (top < 0 || top > innerHeight * 0.5) $("card").scrollIntoView({behavior:"smooth", block:"start"});
+};
+$("prev").onclick = () => go(-1);
+$("name").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); go(1); } });
+const payload = () => ({
+  id: me.id, name: $("name").value.trim(), gender: gOf(0), status,
+  count: status === "nee" ? 0 : count,
+  extra: status === "nee" ? [] : extraNames(), extraGender: status === "nee" ? [] : extraGenders(),
+  bring: status === "nee" ? [] : [...document.querySelectorAll("#bring input:checked")].map(c => c.value),
+  bringNote: status === "nee" ? "" : $("bringNote").value.trim(), note: $("note").value.trim()
+});
+const statusTxt = {ja:"Ja, ik ben erbij", misschien:"Misschien", nee:"Nee, helaas"};
+const renderSummary = () => {
+  const p = payload(), rows = [["Naam", p.name], ["Antwoord", statusTxt[p.status] || ""]];
+  if (p.status !== "nee") {
+    rows.push(["Personen", String(p.count)]);
+    if (p.extra.length) rows.push(["Met", p.extra.join(", ")]);
+    rows.push(["Neemt mee", p.bring.length ? p.bring.map(bringLabel).join(", ") + (p.bringNote ? ` (${p.bringNote})` : "") : (p.bringNote || "Niets opgegeven")]);
+  }
+  $("sum").innerHTML = rows.map(([a, b]) => `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join("");
+};
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
-  const name = $("name").value.trim(), st = status();
-  $("nameErr").textContent = name ? "" : "Vul je naam in.";
-  $("statusErr").textContent = st ? "" : "Kies ja, misschien of nee.";
-  if (!name) shake($("name")); if (!st) shake($("choices"));
-  const extra = st === "nee" ? [] : extraNames();
-  const gender = gOf(0), extraGender = st === "nee" ? [] : extraGenders();
-  const missing = extra.some(x => !x), missingG = st !== "nee" && extraGender.some(x => !x);
-  if (name && !gender) { $("nameErr").textContent = "Kies M of V achter je naam."; shake(document.querySelector(".namerow .seg")); }
-  $("extraErr").textContent = missing ? "Vul de naam in van iedereen die je meeneemt." : missingG ? "Kies M of V bij iedere gast." : "";
-  if (missing || missingG) shake($("extra"));
-  if (!name || !st || !gender || missing || missingG) return;
-  const bring = st === "nee" ? [] : [...document.querySelectorAll("#bring input:checked")].map(c => c.value);
-  const payload = {id: me.id, name, gender, extraGender, status: st, count: st === "nee" ? 0 : count, extra, bring, bringNote: st === "nee" ? "" : $("bringNote").value.trim(), note: $("note").value.trim()};
-  $("send").disabled = true; $("send").textContent = "Bezig…"; $("sendErr").textContent = "";
+  const f = flow();
+  if (cur < f.length - 1) { go(1); return; }
+  const p = payload();
+  $("next").disabled = true; $("next").textContent = "Versturen…"; $("e-send").textContent = "";
   try {
-    const r = await api("save", payload);
-    if (!r.ok) throw new Error(r.error || "Opslaan mislukt");
-    Object.assign(me, payload); store.set("rsvp_me", me);
-    showThanks(); if (st !== "nee") celebrate(); shown = ""; loadGuests();
+    const r = await api("save", p); if (!r.ok) throw new Error(r.error || "fout");
+    Object.assign(me, p); store.set("rsvp_me", me);
+    showThanks(true); shownKey = ""; loadGuests();
   } catch(err) {
-    $("sendErr").textContent = "Versturen lukte niet. Probeer het nog eens of stuur even een berichtje.";
-  } finally { $("send").disabled = false; $("send").textContent = "Versturen ✦"; }
+    $("e-send").textContent = "Versturen lukte niet. Probeer het nog eens of stuur Felix even een appje.";
+  } finally { $("next").disabled = false; showStep(0); }
 });
+const showThanks = celebrate => {
+  const first = String(me.name || "").split(" ")[0];
+  $("thx").textContent = me.status === "nee" ? "Jammer" : "Dank je";
+  $("thxTitle").textContent = me.status === "ja" ? `Tot donderdag, ${first}.` : me.status === "misschien" ? `Genoteerd, ${first}.` : `Bedankt voor het laten weten, ${first}.`;
+  $("thxText").textContent = me.status === "ja" ? `Je staat op de lijst${me.count > 1 ? ` met ${me.count} personen` : ""}. We zien je op 31 december vanaf 20:00.`
+    : me.status === "misschien" ? "Laat het nog even weten zodra je het zeker weet. Je kunt je antwoord hier altijd aanpassen."
+    : "Een fijne jaarwisseling alvast. Verandert er iets, dan kun je je antwoord hier aanpassen.";
+  $("card").classList.add("flipped");
+  if (celebrate && me.status !== "nee") setTimeout(confetti, 500);
+};
+const fill = () => {
+  if (me.name) $("name").value = me.name;
+  if (me.gender) { const g = $("g0" + me.gender); if (g) g.checked = true; }
+  status = me.status || ""; document.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-checked", x.dataset.v === status));
+  count = Math.max(1, me.count || 1); $("count").textContent = count; renderExtra(arr(me.extra), arr(me.extraGender));
+  arr(me.bring).forEach(k => { const c = $("b-" + k); if (c) c.checked = true; });
+  $("bringNote").value = me.bringNote || ""; $("bringNote").disabled = $("b-niets").checked; $("note").value = me.note || "";
+};
+$("edit").onclick = () => { fill(); cur = 0; showStep(0); $("card").classList.remove("flipped"); };
+fill(); showStep(0);
+if (me.name && me.status) showThanks(false);
 
-/* ---------- host view ---------- */
+/* ---------- host panel ---------- */
 let rows = [], filter = "alle", pin = "";
+const bringers = () => rows.filter(r => r.status !== "nee" && (arr(r.bring).length || r.bringNote));
 function render(){
-  const sum = s => rows.filter(r => r.status === s).reduce((a,r) => a + (Number(r.count)||0), 0);
-  const n = s => rows.filter(r => r.status === s).length;
+  const sum = s => rows.filter(r => r.status === s).reduce((a,r) => a + (Number(r.count) || 0), 0), n = s => rows.filter(r => r.status === s).length;
   const yes = sum("ja"), maybe = sum("misschien"), no = n("nee");
-  countUp($("stExp"), Math.round(yes + maybe/2)); countUp($("stYes"), yes); countUp($("stMaybe"), maybe); countUp($("stNo"), no);
-  $("stYesR").textContent = n("ja") + " reacties"; $("stMaybeR").textContent = n("misschien") + " reacties"; $("stNoR").textContent = no === 1 ? "reactie" : "reacties";
-  const tot = Math.max(1, yes + maybe + no), bars = $("bar").children;
-  requestAnimationFrame(() => { bars[0].style.width = yes/tot*100 + "%"; bars[1].style.width = maybe/tot*100 + "%"; bars[2].style.width = no/tot*100 + "%"; });
+  countUp($("stExp"), Math.round(yes + maybe / 2)); countUp($("stYes"), yes); countUp($("stMaybe"), maybe); countUp($("stNo"), no);
+  $("stYesR").textContent = n("ja") + (n("ja") === 1 ? " reactie" : " reacties"); $("stMaybeR").textContent = n("misschien") + (n("misschien") === 1 ? " reactie" : " reacties"); $("stNoR").textContent = no === 1 ? "reactie" : "reacties";
+  const tot = Math.max(1, yes + maybe + no), b = $("bar").children;
+  requestAnimationFrame(() => { b[0].style.width = yes / tot * 100 + "%"; b[1].style.width = maybe / tot * 100 + "%"; b[2].style.width = no / tot * 100 + "%"; });
   const q = $("q").value.trim().toLowerCase(), order = {ja:0, misschien:1, nee:2};
-  const list = rows.filter(r => (filter === "alle" || r.status === filter) && String(r.name).toLowerCase().includes(q))
-    .sort((a,b) => order[a.status]-order[b.status] || String(a.name).localeCompare(String(b.name)));
-  $("rows").innerHTML = list.length ? list.map((r,i) => `<tr style="animation-delay:${Math.min(i,20)*0.04}s">
-      <td><b>${esc(r.name)}</b>${arr(r.extra).length ? `<span class="sub-names">+ ${arr(r.extra).map(esc).join(", ")}</span>` : ""}</td>
-      <td><span class="pill p-${esc(r.status)}">${esc(r.status)}</span></td>
-      <td class="n">${esc(r.count)}</td>
-      <td>${arr(r.bring).map(b => esc(bringLabel(b))).join("<br>")}${r.bringNote ? `<span class="sub-names">${esc(r.bringNote)}</span>` : ""}</td>
-      <td>${esc(r.note)}</td>
-      <td style="color:var(--muted);white-space:nowrap">${r.updated ? esc(new Date(r.updated).toLocaleString("nl-NL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})) : ""}</td>
-    </tr>`).join("") : `<tr><td colspan="6" class="empty">${rows.length ? "Geen resultaten." : "Nog geen reacties."}</td></tr>`;
-  renderReport();
+  const list = rows.filter(r => (filter === "alle" || r.status === filter) && String(r.name).toLowerCase().includes(q)).sort((a,b) => order[a.status] - order[b.status] || String(a.name).localeCompare(String(b.name)));
+  $("rows").innerHTML = list.length ? list.map((r, i) => `<tr style="animation-delay:${Math.min(i, 20) * 0.03}s">
+    <td><span class="nm">${esc(r.name)}</span>${arr(r.extra).length ? `<span class="sub">met ${arr(r.extra).map(esc).join(", ")}</span>` : ""}</td>
+    <td><span class="pill p-${esc(r.status)}">${esc(r.status)}</span></td>
+    <td class="n">${esc(r.count)}</td>
+    <td>${arr(r.bring).map(k => esc(bringLabel(k))).join(", ")}${r.bringNote ? `<span class="sub">${esc(r.bringNote)}</span>` : ""}</td>
+    <td>${esc(r.note)}</td>
+    <td style="color:var(--mute);white-space:nowrap">${r.updated ? esc(new Date(r.updated).toLocaleString("nl-NL", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"})) : ""}</td></tr>`).join("")
+    : `<tr><td colspan="6" style="color:var(--mute)">${rows.length ? "Geen resultaten." : "Nog geen reacties."}</td></tr>`;
+  const bs = bringers(), real = bs.filter(r => arr(r.bring).some(x => x !== "niets") || r.bringNote).length;
+  $("reportSub").textContent = real ? `${real} ${real === 1 ? "gast neemt" : "gasten nemen"} iets mee.` : "Nog niemand heeft aangegeven iets mee te nemen.";
+  const cats = BRING.map(([k,l]) => ({l, who: bs.filter(r => arr(r.bring).includes(k))}));
+  const noCat = bs.filter(r => !arr(r.bring).length); if (noCat.length) cats.push({l:"Zonder categorie", who: noCat});
+  $("report").innerHTML = cats.map(c => `<div class="rcat ${c.who.length ? "" : "off"}"><header><span>${esc(c.l)}</span><b>${c.who.length}</b></header><ul>${c.who.map(r => `<li>${esc(r.name)}${r.status === "misschien" ? " (misschien)" : ""}${r.bringNote ? `<small>${esc(r.bringNote)}</small>` : ""}</li>`).join("")}</ul></div>`).join("");
 }
-function bringers(){ return rows.filter(r => r.status !== "nee" && (arr(r.bring).length || r.bringNote)); }
-function renderReport(){
-  const bs = bringers(), real = bs.filter(r => arr(r.bring).some(b => b !== "niets") || r.bringNote).length;
-  $("reportSub").textContent = (real ? `${real} ${real === 1 ? "gast neemt" : "gasten nemen"} iets mee.` : "Nog niemand heeft aangegeven iets mee te nemen.") + ` Leeg vakje = nog niemand.`;
-  const cats = BRING.map(([k,l]) => ({k, l, who: bs.filter(r => arr(r.bring).includes(k))}));
-  const noCat = bs.filter(r => !arr(r.bring).length);
-  if (noCat.length) cats.push({k:"_", l:"📝 Zonder categorie", who: noCat});
-  $("report").innerHTML = cats.map((c,i) => `<div class="rcat ${c.who.length ? "" : "emptycat"}" style="animation-delay:${i*0.05}s">
-      <header><span>${esc(c.l)}</span><b>${c.who.length}</b></header>
-      <ul>${c.who.length ? c.who.map(r => `<li>${esc(r.name)}${r.status === "misschien" ? " <small style='display:inline'>(misschien)</small>" : ""}${r.bringNote ? `<small>${esc(r.bringNote)}</small>` : ""}</li>`).join("") : "<li><small>Nog niemand</small></li>"}</ul>
-    </div>`).join("");
-}
-function reportText(){
-  const sum = s => rows.filter(r => r.status === s).reduce((a,r) => a + (Number(r.count)||0), 0);
-  const L = ["NEW YEAR PARTY – 31 dec 20:00 – Viandenstraat 7, 's-Hertogenbosch", "",
-    `Zeker: ${sum("ja")} personen · Misschien: ${sum("misschien")} · Verwacht: ${Math.round(sum("ja") + sum("misschien")/2)}`, ""];
-  for (const [st, title] of [["ja","KOMEN"],["misschien","MISSCHIEN"],["nee","KOMEN NIET"]]) {
-    const g = rows.filter(r => r.status === st).sort((a,b) => String(a.name).localeCompare(String(b.name)));
-    if (!g.length) continue;
-    L.push(title + ` (${g.length})`);
-    g.forEach(r => L.push(`- ${r.name}${arr(r.extra).length ? " + " + arr(r.extra).join(", ") : ""}${st !== "nee" ? ` (${r.count} pers.)` : ""}${r.note ? " – " + r.note : ""}`));
-    L.push("");
+const reportText = () => {
+  const sum = s => rows.filter(r => r.status === s).reduce((a,r) => a + (Number(r.count) || 0), 0);
+  const L = ["NEW YEAR PARTY · 31 dec 20:00 · Viandenstraat 7, 's-Hertogenbosch", "", `Zeker: ${sum("ja")} · Misschien: ${sum("misschien")} · Verwacht: ${Math.round(sum("ja") + sum("misschien") / 2)}`, ""];
+  for (const [st, t] of [["ja","KOMEN"],["misschien","MISSCHIEN"],["nee","KOMEN NIET"]]) {
+    const g = rows.filter(r => r.status === st).sort((a,b) => String(a.name).localeCompare(String(b.name))); if (!g.length) continue;
+    L.push(`${t} (${g.length})`); g.forEach(r => L.push(`- ${r.name}${arr(r.extra).length ? " + " + arr(r.extra).join(", ") : ""}${st !== "nee" ? ` (${r.count} pers.)` : ""}${r.note ? " · " + r.note : ""}`)); L.push("");
   }
-  L.push("MEENEEM-RAPPORT");
-  const bs = bringers();
-  BRING.forEach(([k,l]) => { const w = bs.filter(r => arr(r.bring).includes(k)); if (w.length) { L.push(l.replace(/^\S+\s/, "") + ":"); w.forEach(r => L.push(`  - ${r.name}${r.bringNote ? ": " + r.bringNote : ""}`)); } });
+  L.push("MEENEEM-RAPPORT"); const bs = bringers();
+  BRING.forEach(([k,l]) => { const w = bs.filter(r => arr(r.bring).includes(k)); if (w.length) { L.push(l + ":"); w.forEach(r => L.push(`  - ${r.name}${r.bringNote ? ": " + r.bringNote : ""}`)); } });
   bs.filter(r => !arr(r.bring).length).forEach(r => L.push(`  - ${r.name}: ${r.bringNote}`));
   if (!bs.length) L.push("Nog niemand.");
   return L.join("\n");
-}
+};
 async function loadList(){
   $("pinErr").textContent = "";
   try {
     const r = await api("list", {pin});
-    if (!r.ok) { $("pinErr").textContent = r.error || "Verkeerde pincode."; shake($("loginForm")); $("dash").classList.add("hidden"); $("loginForm").classList.remove("hidden"); return; }
+    if (!r.ok) { $("pinErr").textContent = "Verkeerde pincode."; shake($("loginForm")); $("dash").classList.add("hidden"); $("loginForm").classList.remove("hidden"); return; }
     rows = r.rows || []; store.set("rsvp_pin", pin);
     $("loginForm").classList.add("hidden"); $("dash").classList.remove("hidden"); render();
-  } catch(e) { $("pinErr").textContent = "Kon de lijst niet laden. Controleer de API_URL."; }
+  } catch(e) { $("pinErr").textContent = "Kon de lijst niet laden."; }
 }
 $("loginForm").addEventListener("submit", e => { e.preventDefault(); pin = $("pin").value.trim(); loadList(); });
-document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
-  filter = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b)); render();
-});
+document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
 $("q").addEventListener("input", render);
 $("refresh").onclick = loadList;
-$("copy").onclick = async () => {
-  try { await navigator.clipboard.writeText(reportText()); $("copy").textContent = "Gekopieerd!"; } catch(e) { $("copy").textContent = "Kopiëren lukte niet"; }
-  setTimeout(() => $("copy").textContent = "Kopieer rapport", 1800);
-};
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText(reportText()); $("copy").textContent = "Gekopieerd"; } catch(e) { $("copy").textContent = "Kopiëren lukte niet"; } setTimeout(() => $("copy").textContent = "Kopieer rapport", 1800); };
 $("print").onclick = () => { try { window.print(); } catch(e){} };
+
+/* ---------- ratio panel ---------- */
 let rData = null, rMode = "ja", rPin = "";
+const C = 2 * Math.PI * 52;
 function renderRatio(){
   if (!rData) return;
   const pick = rMode === "ja" ? [rData.ja] : [rData.ja, rData.misschien];
@@ -832,8 +861,12 @@ function renderRatio(){
   $("rRatio").textContent = t ? `${v / g} : ${m / g}` : "0 : 0";
   countUp($("rV"), v); countUp($("rM"), m);
   $("rVp").textContent = pv.toLocaleString("nl-NL") + "%"; $("rMp").textContent = pm.toLocaleString("nl-NL") + "%";
-  requestAnimationFrame(() => { $("donut").style.setProperty("--p", t ? pv : 50); $("rbV").style.width = pv + "%"; $("rbM").style.width = pm + "%"; });
-  $("rNote").textContent = `${t} ${t === 1 ? "persoon" : "personen"} ${rMode === "ja" ? "die zeker komen" : "die zeker of misschien komen"}, inclusief meegenomen gasten.` + (o ? ` ${o} zonder opgegeven geslacht (niet meegeteld).` : "");
+  const gap = t && v && m ? 6 : 0, lv = t ? Math.max(0, C * pv / 100 - gap) : 0, lm = t ? Math.max(0, C * pm / 100 - gap) : 0;
+  requestAnimationFrame(() => {
+    $("vc").setAttribute("stroke-dasharray", `${lv} ${C}`);
+    $("mc").setAttribute("stroke-dasharray", `${lm} ${C}`); $("mc").setAttribute("stroke-dashoffset", String(-(C * pv / 100)));
+  });
+  $("rNote").textContent = `${t} ${t === 1 ? "persoon" : "personen"} ${rMode === "ja" ? "die zeker komen" : "die zeker of misschien komen"}, meegenomen gasten inbegrepen.` + (o ? ` ${o} zonder opgegeven geslacht, niet meegeteld.` : "");
 }
 async function loadRatio(){
   $("rErr").textContent = "";
@@ -846,22 +879,21 @@ async function loadRatio(){
 }
 $("rLogin").addEventListener("submit", e => { e.preventDefault(); rPin = $("rPin").value.trim(); loadRatio(); });
 $("rRefresh").onclick = loadRatio;
-document.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
-  rMode = b.dataset.r; document.querySelectorAll("[data-r]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderRatio();
-});
+document.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { rMode = b.dataset.r; document.querySelectorAll("[data-r]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderRatio(); });
+
+/* ---------- routing ---------- */
 function route(){
-  const isHost = location.hash === "#host", isRatio = location.hash === "#ratio";
-  $("ratio").classList.toggle("hidden", !isRatio);
-  if (isRatio) { setTimeout(() => $("ratio").scrollIntoView(), 50); const sp = store.get("rsvp_rpin"); if (sp && !rData) { rPin = sp; loadRatio(); } }
-  $("host").classList.toggle("hidden", !isHost);
-  if (isHost) { setTimeout(() => $("host").scrollIntoView(), 50); const saved = store.get("rsvp_pin"); if (saved && !rows.length) { pin = saved; loadList(); } }
+  const h = location.hash, isHost = h === "#host", isRatio = h === "#ratio";
+  $("host").classList.toggle("hidden", !isHost); $("ratio").classList.toggle("hidden", !isRatio);
+  document.body.style.overflow = isHost || isRatio ? "hidden" : "";
+  if (isHost) { const s = store.get("rsvp_pin"); if (s && !rows.length) { pin = s; loadList(); } else setTimeout(() => $("pin").focus(), 300); }
+  if (isRatio) { const s = store.get("rsvp_rpin"); if (s && !rData) { rPin = s; loadRatio(); } else setTimeout(() => $("rPin").focus(), 300); }
 }
 addEventListener("hashchange", route);
 
 /* ---------- start ---------- */
 if (DEMO) $("demoNote").classList.remove("hidden");
 store.set("rsvp_me", me);
-if (me.name && me.status) showThanks(); else fillFromMe();
 loadGuests(); setInterval(loadGuests, 30000); route();
 }
 </script>
