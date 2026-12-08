@@ -23,4 +23,4 @@ De antwoorden worden opgeslagen in het Google Apps Script-project **New Year Par
 
 ## Meldingen op je telefoon
 
-Installeer de site als app (Safari → Delen → Zet op beginscherm), open de app, log in met de pincode en tik op *Meldingen aanzetten*. De backend stuurt dan bij elke nieuwe of gewijzigde aanmelding een pushmelding (Web Push via Apple). De privésleutel staat alleen in de Script Properties van het Apps Script-project als `VAPID_PRIVATE`, niet in deze repo.
+Installeer de site als app (Safari → Delen → Zet op beginscherm), open de app, log in met de pincode en tik op *Meldingen aanzetten*. De backend stuurt dan bij elke nieuwe of gewijzigde aanmelding een pushmelding (Web Push via Apple). Het script maakt zelf een sleutelpaar aan in zijn Script Properties (`VAPID_PRIVATE`/`VAPID_PUBLIC`); de privésleutel staat nergens anders.

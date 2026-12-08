@@ -49,6 +49,7 @@ function doGet(e) {
     });
     return json_(Object.assign({ ok: true }, c));
   }
+  if (action === "vapid") return json_({ ok: true, key: vapidKeys_().pub });
   if (action === "last") {
     if (String(e.parameter.pin || "") !== HOST_PIN) return json_({ ok: false });
     const last = props_().getProperty("last_event");
@@ -134,8 +135,8 @@ function testPush() {
 
 // ---------- Web Push (VAPID / ES256) ----------
 // Google Apps Script heeft geen ECDSA, daarom hier een kleine P-256-implementatie met BigInt.
-// De privésleutel staat NIET in deze code maar in de Script Properties als VAPID_PRIVATE (64 hex-tekens).
-const VAPID_PUBLIC = "BB-yuGGVfJfVXTB_wAK7whYsQea_yM2NZoiwLrLrpnU4h38RKEVnmcBGxFNdmlcG_IjeU0OUebNqqoDbZGAp4b0";
+// Het script maakt zelf een sleutelpaar aan en bewaart het in de Script Properties (VAPID_PRIVATE / VAPID_PUBLIC).
+// De privésleutel verlaat Google dus nooit en staat niet in deze code.
 const VAPID_SUB = "https://felix073.github.io/new-year-party/";
 const EC_P = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn;
 const EC_N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
@@ -159,6 +160,7 @@ function ecAdd_(p, q) {
 }
 function ecMul_(k, p) { let r = [0n, 1n, 0n], a = p; while (k > 0n) { if (k & 1n) r = ecAdd_(r, a); a = ecDbl_(a); k >>= 1n; } return r; }
 function ecAffineX_(p) { const zi = einv_(p[2], EC_P); return zi * zi % EC_P * p[0] % EC_P; }
+function ecAffine_(p) { const zi = einv_(p[2], EC_P), z2 = zi * zi % EC_P; return [p[0] * z2 % EC_P, p[1] * z2 % EC_P * zi % EC_P]; }
 const bytesToBig_ = b => b.reduce((a, x) => (a << 8n) + BigInt(x & 255), 0n);
 const bigToBytes_ = (n, len) => { const out = []; for (let i = 0; i < len; i++) { out.unshift(Number(n & 255n)); n >>= 8n; } return out; };
 const toSigned_ = arr => arr.map(x => (x > 127 ? x - 256 : x));
@@ -186,6 +188,19 @@ function es256Sign_(msgBytes, dHex) {
     K = hmac_(K, V.concat([0])); V = hmac_(K, V);
   }
 }
+function vapidKeys_() {
+  const pr = props_();
+  let d = pr.getProperty("VAPID_PRIVATE"), pub = pr.getProperty("VAPID_PUBLIC");
+  if (!d || !pub) {
+    const seed = [1, 2, 3, 4].map(() => Utilities.getUuid()).join("|") + Date.now();
+    const k = bytesToBig_(sha256_(utf8_(seed))) % (EC_N - 1n) + 1n;
+    const [x, y] = ecAffine_(ecMul_(k, EC_G));
+    d = k.toString(16).padStart(64, "0");
+    pub = b64u_([4].concat(bigToBytes_(x, 32), bigToBytes_(y, 32)));
+    pr.setProperty("VAPID_PRIVATE", d); pr.setProperty("VAPID_PUBLIC", pub);
+  }
+  return { d: d, pub: pub };
+}
 function vapidJwt_(endpoint, dHex) {
   const aud = endpoint.match(/^https:\/\/[^/]+/)[0];
   const head = b64u_(utf8_(JSON.stringify({ typ: "JWT", alg: "ES256" })));
@@ -195,13 +210,13 @@ function vapidJwt_(endpoint, dHex) {
 }
 // Stuurt een lege push (zonder inhoud) naar elk geabonneerd toestel; de app haalt zelf de details op.
 function pushAll_() {
-  const dHex = props_().getProperty("VAPID_PRIVATE"); if (!dHex) return [];
+  const keys = vapidKeys_(), dHex = keys.d;
   const all = props_().getProperties(), out = [];
   Object.keys(all).filter(k => k.indexOf("s_") === 0).forEach(k => {
     const endpoint = all[k];
     const res = UrlFetchApp.fetch(endpoint, {
       method: "post", muteHttpExceptions: true, payload: "",
-      headers: { Authorization: "vapid t=" + vapidJwt_(endpoint, dHex) + ", k=" + VAPID_PUBLIC, TTL: "86400", Urgency: "high" }
+      headers: { Authorization: "vapid t=" + vapidJwt_(endpoint, dHex) + ", k=" + keys.pub, TTL: "86400", Urgency: "high" }
     });
     const code = res.getResponseCode(); out.push(code);
     if (code === 404 || code === 410) props_().deleteProperty(k);

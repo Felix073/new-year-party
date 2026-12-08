@@ -972,7 +972,6 @@ function route(){
 addEventListener("hashchange", route);
 
 /* ---------- pushmeldingen (alleen voor de organisator) ---------- */
-const VAPID_PUBLIC = "BB-yuGGVfJfVXTB_wAK7whYsQea_yM2NZoiwLrLrpnU4h38RKEVnmcBGxFNdmlcG_IjeU0OUebNqqoDbZGAp4b0";
 const pushOK = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const b64ToU8 = b => { const s = atob((b + "===".slice((b.length + 3) % 4)).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(s, c => c.charCodeAt(0)); };
@@ -999,7 +998,8 @@ $("notifBtn").onclick = async () => {
     const perm = await Notification.requestPermission();
     if (perm !== "granted") { $("notifTxt").textContent = "Je hebt geen toestemming gegeven voor meldingen."; return; }
     const reg = await navigator.serviceWorker.register("sw.js"); await navigator.serviceWorker.ready;
-    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID_PUBLIC)});
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) { const kr = DEMO ? {ok:false} : await (await fetch(API_URL + "?action=vapid")).json(); if (!kr.ok) throw new Error("geen sleutel"); sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64ToU8(kr.key)}); }
     savePinForSW();
     const r = await postApi({action:"subscribe", pin, sub: sub.toJSON()});
     if (!r.ok) throw new Error(r.error || "fout");
