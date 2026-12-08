@@ -20,3 +20,7 @@ De antwoorden worden opgeslagen in het Google Apps Script-project **New Year Par
 - Categorieën voor *Neem je iets mee?*: `BRING` bovenaan het script in `index.html`.
 - Contactgegevens: sectie *Vragen?* in `index.html`.
 - Blacklist: `BLACKLIST` bovenaan het script in `index.html` én in `Code.gs` (beide aanpassen). Namen op die lijst kunnen zich niet aanmelden en niet als gast worden meegenomen.
+
+## Meldingen op je telefoon
+
+Installeer de site als app (Safari → Delen → Zet op beginscherm), open de app, log in met de pincode en tik op *Meldingen aanzetten*. De backend stuurt dan bij elke nieuwe of gewijzigde aanmelding een pushmelding (Web Push via Apple). De privésleutel staat alleen in de Script Properties van het Apps Script-project als `VAPID_PRIVATE`, niet in deze repo.

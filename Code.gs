@@ -49,12 +49,29 @@ function doGet(e) {
     });
     return json_(Object.assign({ ok: true }, c));
   }
+  if (action === "last") {
+    if (String(e.parameter.pin || "") !== HOST_PIN) return json_({ ok: false });
+    const last = props_().getProperty("last_event");
+    return json_(Object.assign({ ok: true }, last ? JSON.parse(last) : {}));
+  }
   return json_({ ok: false, error: "Onbekende actie" });
 }
 
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: "Ongeldige data" }); }
+  if (d.action === "subscribe" || d.action === "unsubscribe" || d.action === "testpush") {
+    if (String(d.pin || "") !== HOST_PIN) return json_({ ok: false, error: "Verkeerde pincode." });
+    if (d.action === "testpush") {
+      setLast_("Meldingen staan aan", "Je krijgt nu een melding bij elke nieuwe of gewijzigde aanmelding.");
+      return json_({ ok: true, sent: pushAll_() });
+    }
+    const ep = String((d.sub && d.sub.endpoint) || "");
+    if (!/^https:\/\/[\w.-]+\//.test(ep) || ep.length > 1000) return json_({ ok: false, error: "Ongeldig abonnement" });
+    const key = "s_" + sha256_(utf8_(ep)).slice(0, 12).map(x => ("0" + x.toString(16)).slice(-2)).join("");
+    if (d.action === "subscribe") props_().setProperty(key, ep); else props_().deleteProperty(key);
+    return json_({ ok: true });
+  }
   if (d.action !== "save") return json_({ ok: false, error: "Onbekende actie" });
 
   const clean = (s, n) => String(s || "").replace(/[\n\r]/g, " ").trim().slice(0, n);
@@ -72,12 +89,122 @@ function doPost(e) {
   if (!id || !name || !status) return json_({ ok: false, error: "Naam en status zijn verplicht" });
   if (blocked_(name) || extra.some(blocked_)) return json_({ ok: false, error: "blacklist" });
 
+  const row = { id, name, gender, status, count, extra, extraGender, bring, bringNote, note, updated: new Date().toISOString() };
+  let prev = null;
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    props_().setProperty(PREFIX + id, JSON.stringify({ id, name, gender, status, count, extra, extraGender, bring, bringNote, note, updated: new Date().toISOString() }));
+    const old = props_().getProperty(PREFIX + id);
+    if (old) { try { prev = JSON.parse(old); } catch (err) { prev = null; } }
+    props_().setProperty(PREFIX + id, JSON.stringify(row));
   } finally {
     lock.releaseLock();
   }
+  try { notify_(prev, row); } catch (err) { /* een mislukte melding mag het opslaan nooit tegenhouden */ }
   return json_({ ok: true });
+}
+
+// ---------- meldingen ----------
+const STATUS_TXT_ = { ja: "komt", misschien: "komt misschien", nee: "komt niet" };
+function describe_(r) {
+  let t = r.name + " " + (STATUS_TXT_[r.status] || r.status);
+  if (r.status !== "nee") t += " · " + r.count + (r.count === 1 ? " persoon" : " personen");
+  if (r.extra && r.extra.length) t += " (met " + r.extra.join(", ") + ")";
+  const b = (r.bring || []).filter(x => x !== "niets");
+  if (b.length || r.bringNote) t += ". Neemt mee: " + b.join(", ") + (r.bringNote ? (b.length ? " – " : "") + r.bringNote : "");
+  if (r.note) t += ". Bericht: " + r.note;
+  return t;
+}
+function setLast_(title, body) { props_().setProperty("last_event", JSON.stringify({ title: title, body: body, ts: Date.now() })); }
+function notify_(prev, row) {
+  const same = prev && ["status", "count", "bringNote", "note"].every(k => prev[k] === row[k]) &&
+    JSON.stringify(prev.extra || []) === JSON.stringify(row.extra || []) && JSON.stringify(prev.bring || []) === JSON.stringify(row.bring || []);
+  if (same) return;
+  const changed = prev && prev.status !== row.status ? " (was: " + (STATUS_TXT_[prev.status] || prev.status) + ")" : "";
+  const title = prev ? "Aanmelding gewijzigd" : (row.status === "nee" ? "Afmelding" : "Nieuwe aanmelding");
+  const zeker = rows_().filter(r => r.status === "ja").reduce((a, r) => a + (r.count || 0), 0);
+  setLast_(title, describe_(row) + changed + ". Nu zeker: " + zeker + " personen.");
+  pushAll_();
+}
+// Kies deze functie in de editor en klik op Uitvoeren om een testmelding naar je telefoon te sturen.
+function testPush() {
+  setLast_("Testmelding", "Meldingen werken. Je krijgt er een bij elke nieuwe of gewijzigde aanmelding.");
+  Logger.log(JSON.stringify(pushAll_()));
+}
+
+// ---------- Web Push (VAPID / ES256) ----------
+// Google Apps Script heeft geen ECDSA, daarom hier een kleine P-256-implementatie met BigInt.
+// De privésleutel staat NIET in deze code maar in de Script Properties als VAPID_PRIVATE (64 hex-tekens).
+const VAPID_PUBLIC = "BB-yuGGVfJfVXTB_wAK7whYsQea_yM2NZoiwLrLrpnU4h38RKEVnmcBGxFNdmlcG_IjeU0OUebNqqoDbZGAp4b0";
+const VAPID_SUB = "https://felix073.github.io/new-year-party/";
+const EC_P = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn;
+const EC_N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
+const EC_G = [0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296n, 0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5n, 1n];
+const emod_ = (a, m) => { const r = a % m; return r >= 0n ? r : r + m; };
+const einv_ = (a, m) => { let [r0, r1] = [emod_(a, m), m], [s0, s1] = [1n, 0n]; while (r1 !== 0n) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return emod_(s0, m); };
+function ecDbl_(p) {
+  const [X, Y, Z] = p; if (Y === 0n || Z === 0n) return [0n, 1n, 0n];
+  const P = EC_P, YY = Y * Y % P, S = 4n * X * YY % P, ZZ = Z * Z % P, M = 3n * (X - ZZ) * (X + ZZ) % P;
+  const X3 = emod_(M * M - 2n * S, P), Y3 = emod_(M * (S - X3) - 8n * YY * YY, P), Z3 = 2n * Y * Z % P;
+  return [X3, Y3, Z3];
+}
+function ecAdd_(p, q) {
+  if (p[2] === 0n) return q; if (q[2] === 0n) return p;
+  const P = EC_P, Z1Z1 = p[2] * p[2] % P, Z2Z2 = q[2] * q[2] % P;
+  const U1 = p[0] * Z2Z2 % P, U2 = q[0] * Z1Z1 % P, S1 = p[1] * q[2] % P * Z2Z2 % P, S2 = q[1] * p[2] % P * Z1Z1 % P;
+  if (U1 === U2) return S1 === S2 ? ecDbl_(p) : [0n, 1n, 0n];
+  const H = emod_(U2 - U1, P), R = emod_(S2 - S1, P), HH = H * H % P, HHH = H * HH % P, V = U1 * HH % P;
+  const X3 = emod_(R * R - HHH - 2n * V, P), Y3 = emod_(R * (V - X3) - S1 * HHH, P), Z3 = p[2] * q[2] % P * H % P;
+  return [X3, Y3, Z3];
+}
+function ecMul_(k, p) { let r = [0n, 1n, 0n], a = p; while (k > 0n) { if (k & 1n) r = ecAdd_(r, a); a = ecDbl_(a); k >>= 1n; } return r; }
+function ecAffineX_(p) { const zi = einv_(p[2], EC_P); return zi * zi % EC_P * p[0] % EC_P; }
+const bytesToBig_ = b => b.reduce((a, x) => (a << 8n) + BigInt(x & 255), 0n);
+const bigToBytes_ = (n, len) => { const out = []; for (let i = 0; i < len; i++) { out.unshift(Number(n & 255n)); n >>= 8n; } return out; };
+const toSigned_ = arr => arr.map(x => (x > 127 ? x - 256 : x));
+const hmac_ = (key, data) => Utilities.computeHmacSha256Signature(toSigned_(data), toSigned_(key)).map(x => x & 255);
+const sha256_ = data => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, toSigned_(data)).map(x => x & 255);
+const b64u_ = bytes => Utilities.base64EncodeWebSafe(toSigned_(bytes)).replace(/=+$/, "");
+const utf8_ = s => Utilities.newBlob(s).getBytes().map(x => x & 255);
+// ECDSA P-256 met deterministische k (RFC 6979)
+function es256Sign_(msgBytes, dHex) {
+  const d = BigInt("0x" + dHex), h = sha256_(msgBytes), z = bytesToBig_(h) % EC_N;
+  const x = bigToBytes_(d, 32), h1 = bigToBytes_(z, 32);
+  let V = new Array(32).fill(1), K = new Array(32).fill(0);
+  K = hmac_(K, V.concat([0], x, h1)); V = hmac_(K, V);
+  K = hmac_(K, V.concat([1], x, h1)); V = hmac_(K, V);
+  for (;;) {
+    V = hmac_(K, V); const k = bytesToBig_(V);
+    if (k > 0n && k < EC_N) {
+      const r = ecAffineX_(ecMul_(k, EC_G)) % EC_N;
+      if (r !== 0n) {
+        let s = einv_(k, EC_N) * (z + r * d) % EC_N;
+        if (s > EC_N / 2n) s = EC_N - s;
+        if (s !== 0n) return bigToBytes_(r, 32).concat(bigToBytes_(s, 32));
+      }
+    }
+    K = hmac_(K, V.concat([0])); V = hmac_(K, V);
+  }
+}
+function vapidJwt_(endpoint, dHex) {
+  const aud = endpoint.match(/^https:\/\/[^/]+/)[0];
+  const head = b64u_(utf8_(JSON.stringify({ typ: "JWT", alg: "ES256" })));
+  const body = b64u_(utf8_(JSON.stringify({ aud: aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: VAPID_SUB })));
+  const unsigned = head + "." + body;
+  return unsigned + "." + b64u_(es256Sign_(utf8_(unsigned), dHex));
+}
+// Stuurt een lege push (zonder inhoud) naar elk geabonneerd toestel; de app haalt zelf de details op.
+function pushAll_() {
+  const dHex = props_().getProperty("VAPID_PRIVATE"); if (!dHex) return [];
+  const all = props_().getProperties(), out = [];
+  Object.keys(all).filter(k => k.indexOf("s_") === 0).forEach(k => {
+    const endpoint = all[k];
+    const res = UrlFetchApp.fetch(endpoint, {
+      method: "post", muteHttpExceptions: true, payload: "",
+      headers: { Authorization: "vapid t=" + vapidJwt_(endpoint, dHex) + ", k=" + VAPID_PUBLIC, TTL: "86400", Urgency: "high" }
+    });
+    const code = res.getResponseCode(); out.push(code);
+    if (code === 404 || code === 410) props_().deleteProperty(k);
+  });
+  return out;
 }
