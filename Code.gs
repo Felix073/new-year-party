@@ -7,6 +7,8 @@
 const HOST_PIN = "2027";          // <-- pincode voor de gastenlijst
 const RATIO_PIN = "6366";         // <-- pincode voor de man/vrouw-verhouding
 const PREFIX = "r_";
+const BLACKLIST = ["lilit"];        // <-- namen die zich niet kunnen aanmelden
+const blocked_ = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).some(w => BLACKLIST.indexOf(w) >= 0);
 
 const json_ = obj => ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 const props_ = () => PropertiesService.getScriptProperties();
@@ -68,6 +70,7 @@ function doPost(e) {
   const gender = g_(d.gender);
   const extraGender = extra.map((_, i) => g_((d.extraGender || [])[i]));
   if (!id || !name || !status) return json_({ ok: false, error: "Naam en status zijn verplicht" });
+  if (blocked_(name) || extra.some(blocked_)) return json_({ ok: false, error: "blacklist" });
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);

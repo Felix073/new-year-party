@@ -19,3 +19,4 @@ De antwoorden worden opgeslagen in het Google Apps Script-project **New Year Par
 - Datum/tijd aftellen: `const PARTY = new Date(2026, 11, 31, 20, 0, 0);` (maand 11 = december).
 - Categorieën voor *Neem je iets mee?*: `BRING` bovenaan het script in `index.html`.
 - Contactgegevens: sectie *Vragen?* in `index.html`.
+- Blacklist: `BLACKLIST` bovenaan het script in `index.html` én in `Code.gs` (beide aanpassen). Namen op die lijst kunnen zich niet aanmelden en niet als gast worden meegenomen.

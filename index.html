@@ -484,6 +484,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 /* ====== Instellingen ====== */
 const API_URL = "https://script.google.com/macros/s/AKfycbxjkgFgOf-ZpLpJlFRx2LgKB81isFcIlny8fSFYh5ocGnsnQHqLCneXnFFcvvDe7ejowg/exec";
 const PARTY = new Date(2026, 11, 31, 21, 0, 0);
+const BLACKLIST = ["lilit"];
+const norm = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const blocked = x => norm(x).split(/[^a-z0-9]+/).some(w => BLACKLIST.includes(w));
 const BRING = [["drinken","Drinken"],["hapjes","Hapjes"],["oliebollen","Oliebollen"],["toetje","Toetje"],["vuurwerk","Vuurwerk"],["muziek","Muziek / speaker"],["anders","Iets anders"],["niets","Niets, ik heb al meegelegd"]];
 
 const DEMO = !API_URL;
@@ -772,15 +775,16 @@ const showStep = (dir) => {
 };
 const valid = key => {
   if (key === "name") {
-    const ok = $("name").value.trim(), g = gOf(0);
-    $("e-name").textContent = !ok ? "Vul je naam in." : !g ? "Kies Man of Vrouw." : "";
-    if (!ok || !g) shake($("form").querySelector('[data-step="name"] .nrow'));
-    return ok && g;
+    const ok = $("name").value.trim(), g = gOf(0), bl = blocked(ok);
+    $("e-name").textContent = bl ? "Sorry, je staat op de blacklist en kunt niet komen." : !ok ? "Vul je naam in." : !g ? "Kies Man of Vrouw." : "";
+    if (!ok || !g || bl) shake($("form").querySelector('[data-step="name"] .nrow'));
+    return ok && g && !bl;
   }
   if (key === "status") { if (!status) { $("e-status").textContent = "Kies een antwoord."; return false; } return true; }
   if (key === "count") {
     const n = extraNames(), g = extraGenders();
-    const msg = n.some(x => !x) ? "Vul de naam in van iedereen die je meeneemt." : g.some(x => !x) ? "Kies Man of Vrouw bij iedere gast." : "";
+    const bl = n.find(x => blocked(x));
+    const msg = bl ? `${bl} staat op de blacklist en kan niet komen.` : n.some(x => !x) ? "Vul de naam in van iedereen die je meeneemt." : g.some(x => !x) ? "Kies Man of Vrouw bij iedere gast." : "";
     $("e-count").textContent = msg; if (msg) shake($("extra")); return !msg;
   }
   return true;
@@ -819,7 +823,10 @@ $("form").addEventListener("submit", async e => {
   const p = payload();
   $("next").disabled = true; $("next").textContent = "Versturen…"; $("e-send").textContent = "";
   try {
-    const r = await api("save", p); if (!r.ok) throw new Error(r.error || "fout");
+    if (blocked(p.name) || p.extra.some(blocked)) { $("e-send").textContent = "Sorry, iemand in dit antwoord staat op de blacklist en kan niet komen."; return; }
+    const r = await api("save", p);
+    if (!r.ok && r.error === "blacklist") { $("e-send").textContent = "Sorry, iemand in dit antwoord staat op de blacklist en kan niet komen."; return; }
+    if (!r.ok) throw new Error(r.error || "fout");
     Object.assign(me, p); store.set("rsvp_me", me);
     showThanks(true); shownKey = ""; loadGuests();
   } catch(err) {
