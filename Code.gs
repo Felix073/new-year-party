@@ -137,32 +137,33 @@ function testPush() {
 // Google Apps Script heeft geen ECDSA, daarom hier een kleine P-256-implementatie met BigInt.
 // Het script maakt zelf een sleutelpaar aan en bewaart het in de Script Properties (VAPID_PRIVATE / VAPID_PUBLIC).
 // De privésleutel verlaat Google dus nooit en staat niet in deze code.
+const B0 = BigInt(0), B1 = BigInt(1), B2 = BigInt(2), B3 = BigInt(3), B4 = BigInt(4), B8 = BigInt(8), B255 = BigInt(255);
 const VAPID_SUB = "https://felix073.github.io/new-year-party/";
-const EC_P = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn;
-const EC_N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
-const EC_G = [0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296n, 0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5n, 1n];
-const emod_ = (a, m) => { const r = a % m; return r >= 0n ? r : r + m; };
-const einv_ = (a, m) => { let [r0, r1] = [emod_(a, m), m], [s0, s1] = [1n, 0n]; while (r1 !== 0n) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return emod_(s0, m); };
+const EC_P = BigInt("0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff");
+const EC_N = BigInt("0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551");
+const EC_G = [BigInt("0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296"), BigInt("0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5"), B1];
+const emod_ = (a, m) => { const r = a % m; return r >= B0 ? r : r + m; };
+const einv_ = (a, m) => { let [r0, r1] = [emod_(a, m), m], [s0, s1] = [B1, B0]; while (r1 !== B0) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return emod_(s0, m); };
 function ecDbl_(p) {
-  const [X, Y, Z] = p; if (Y === 0n || Z === 0n) return [0n, 1n, 0n];
-  const P = EC_P, YY = Y * Y % P, S = 4n * X * YY % P, ZZ = Z * Z % P, M = 3n * (X - ZZ) * (X + ZZ) % P;
-  const X3 = emod_(M * M - 2n * S, P), Y3 = emod_(M * (S - X3) - 8n * YY * YY, P), Z3 = 2n * Y * Z % P;
+  const [X, Y, Z] = p; if (Y === B0 || Z === B0) return [B0, B1, B0];
+  const P = EC_P, YY = Y * Y % P, S = B4 * X * YY % P, ZZ = Z * Z % P, M = B3 * (X - ZZ) * (X + ZZ) % P;
+  const X3 = emod_(M * M - B2 * S, P), Y3 = emod_(M * (S - X3) - B8 * YY * YY, P), Z3 = B2 * Y * Z % P;
   return [X3, Y3, Z3];
 }
 function ecAdd_(p, q) {
-  if (p[2] === 0n) return q; if (q[2] === 0n) return p;
+  if (p[2] === B0) return q; if (q[2] === B0) return p;
   const P = EC_P, Z1Z1 = p[2] * p[2] % P, Z2Z2 = q[2] * q[2] % P;
   const U1 = p[0] * Z2Z2 % P, U2 = q[0] * Z1Z1 % P, S1 = p[1] * q[2] % P * Z2Z2 % P, S2 = q[1] * p[2] % P * Z1Z1 % P;
-  if (U1 === U2) return S1 === S2 ? ecDbl_(p) : [0n, 1n, 0n];
+  if (U1 === U2) return S1 === S2 ? ecDbl_(p) : [B0, B1, B0];
   const H = emod_(U2 - U1, P), R = emod_(S2 - S1, P), HH = H * H % P, HHH = H * HH % P, V = U1 * HH % P;
-  const X3 = emod_(R * R - HHH - 2n * V, P), Y3 = emod_(R * (V - X3) - S1 * HHH, P), Z3 = p[2] * q[2] % P * H % P;
+  const X3 = emod_(R * R - HHH - B2 * V, P), Y3 = emod_(R * (V - X3) - S1 * HHH, P), Z3 = p[2] * q[2] % P * H % P;
   return [X3, Y3, Z3];
 }
-function ecMul_(k, p) { let r = [0n, 1n, 0n], a = p; while (k > 0n) { if (k & 1n) r = ecAdd_(r, a); a = ecDbl_(a); k >>= 1n; } return r; }
+function ecMul_(k, p) { let r = [B0, B1, B0], a = p; while (k > B0) { if (k & B1) r = ecAdd_(r, a); a = ecDbl_(a); k >>= B1; } return r; }
 function ecAffineX_(p) { const zi = einv_(p[2], EC_P); return zi * zi % EC_P * p[0] % EC_P; }
 function ecAffine_(p) { const zi = einv_(p[2], EC_P), z2 = zi * zi % EC_P; return [p[0] * z2 % EC_P, p[1] * z2 % EC_P * zi % EC_P]; }
-const bytesToBig_ = b => b.reduce((a, x) => (a << 8n) + BigInt(x & 255), 0n);
-const bigToBytes_ = (n, len) => { const out = []; for (let i = 0; i < len; i++) { out.unshift(Number(n & 255n)); n >>= 8n; } return out; };
+const bytesToBig_ = b => b.reduce((a, x) => (a << B8) + BigInt(x & 255), B0);
+const bigToBytes_ = (n, len) => { const out = []; for (let i = 0; i < len; i++) { out.unshift(Number(n & B255)); n >>= B8; } return out; };
 const toSigned_ = arr => arr.map(x => (x > 127 ? x - 256 : x));
 const hmac_ = (key, data) => Utilities.computeHmacSha256Signature(toSigned_(data), toSigned_(key)).map(x => x & 255);
 const sha256_ = data => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, toSigned_(data)).map(x => x & 255);
@@ -177,12 +178,12 @@ function es256Sign_(msgBytes, dHex) {
   K = hmac_(K, V.concat([1], x, h1)); V = hmac_(K, V);
   for (;;) {
     V = hmac_(K, V); const k = bytesToBig_(V);
-    if (k > 0n && k < EC_N) {
+    if (k > B0 && k < EC_N) {
       const r = ecAffineX_(ecMul_(k, EC_G)) % EC_N;
-      if (r !== 0n) {
+      if (r !== B0) {
         let s = einv_(k, EC_N) * (z + r * d) % EC_N;
-        if (s > EC_N / 2n) s = EC_N - s;
-        if (s !== 0n) return bigToBytes_(r, 32).concat(bigToBytes_(s, 32));
+        if (s > EC_N / B2) s = EC_N - s;
+        if (s !== B0) return bigToBytes_(r, 32).concat(bigToBytes_(s, 32));
       }
     }
     K = hmac_(K, V.concat([0])); V = hmac_(K, V);
@@ -193,7 +194,7 @@ function vapidKeys_() {
   let d = pr.getProperty("VAPID_PRIVATE"), pub = pr.getProperty("VAPID_PUBLIC");
   if (!d || !pub) {
     const seed = [1, 2, 3, 4].map(() => Utilities.getUuid()).join("|") + Date.now();
-    const k = bytesToBig_(sha256_(utf8_(seed))) % (EC_N - 1n) + 1n;
+    const k = bytesToBig_(sha256_(utf8_(seed))) % (EC_N - B1) + B1;
     const [x, y] = ecAffine_(ecMul_(k, EC_G));
     d = k.toString(16).padStart(64, "0");
     pub = b64u_([4].concat(bigToBytes_(x, 32), bigToBytes_(y, 32)));
