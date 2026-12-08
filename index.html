@@ -2,12 +2,19 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>New Year Party · 31 december</title>
 <meta name="description" content="Oud & Nieuw op donderdag 31 december vanaf 21:00 in 's-Hertogenbosch. Laat weten of je komt.">
 <meta property="og:title" content="New Year Party · 31 december">
 <meta property="og:description" content="Donderdag 31 december, vanaf 21:00 · Viandenstraat 7, 's-Hertogenbosch. Laat weten of je komt.">
 <meta name="theme-color" content="#0b0a08">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NYE ’27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Instrument+Sans:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -56,6 +63,7 @@ button{font:inherit;color:inherit}
 <style>
 .top{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
 .top.scrolled{background:rgba(11,10,8,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.top{padding-top:env(safe-area-inset-top)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
 .mark{font:italic 500 20px/1 var(--serif);text-decoration:none;letter-spacing:.01em}
 .mark b{font-weight:500;color:var(--champ)}
@@ -367,7 +375,7 @@ footer a:hover{color:var(--cream)}
 <style>
 .panel{position:fixed;inset:0;z-index:80;background:var(--night);overflow:auto;animation:panelIn .6s var(--ease)}
 @keyframes panelIn{from{opacity:0;transform:translateY(24px)}}
-.panel .wrap{padding-top:28px;padding-bottom:80px}
+.panel .wrap{padding-top:calc(28px + env(safe-area-inset-top));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 .ptop{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(32px,5vw,56px)}
 .ptop .btn{min-height:40px;padding:0 18px;font-size:14px}
 .ph{font:400 clamp(40px,6vw,72px)/1 var(--serif);margin:0 0 12px}
@@ -954,6 +962,11 @@ function route(){
   }
 }
 addEventListener("hashchange", route);
+
+/* ---------- als app geopend: meteen naar de gastenlijst ---------- */
+const standalone = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+if (standalone && !location.hash) history.replaceState(null, "", "#host");
+if (standalone) document.addEventListener("visibilitychange", () => { if (!document.hidden && location.hash === "#host" && pin) { loadList(); if (rData) loadRatio(); } });
 
 /* ---------- start ---------- */
 if (DEMO) $("demoNote").classList.remove("hidden");

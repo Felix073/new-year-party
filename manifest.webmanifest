@@ -1,0 +1,16 @@
+{
+  "name": "New Year Party · Gastenlijst",
+  "short_name": "NYE ’27",
+  "description": "Gastenlijst en aanmeldingen voor de New Year Party op 31 december.",
+  "start_url": "./?app=1#host",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0a08",
+  "theme_color": "#0b0a08",
+  "lang": "nl",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
