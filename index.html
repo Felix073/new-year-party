@@ -316,7 +316,10 @@ textarea.ul{resize:vertical;min-height:96px;font:400 18px/1.5 var(--sans)}
 .gtop .h2{margin:0}
 .gnum{display:flex;gap:clamp(20px,4vw,48px);justify-content:flex-end;text-align:right}
 .gnum div+div{padding-left:clamp(20px,4vw,48px);border-left:1px solid var(--line)}
-.gnum .maybe b{color:var(--cream);opacity:.7}
+.gnum .split{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--mute);justify-content:inherit}
+.gnum .split b{display:inline;font:500 22px/1 var(--serif);color:var(--cream);font-variant-numeric:lining-nums tabular-nums}
+.gnum .split i{display:inline-block;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(214,191,143,.8)}
+.gnum .split i.m{margin-left:14px;box-shadow:none;border:1px dashed rgba(239,231,215,.45)}
 .gnum b{display:block;font:500 clamp(80px,12vw,160px)/.9 var(--serif);color:var(--champ);font-variant-numeric:lining-nums tabular-nums}
 .gnum span{display:block;color:var(--mute);font-size:14px;margin-top:8px}
 .wall{display:flex;flex-wrap:wrap;gap:14px 22px}
@@ -338,7 +341,7 @@ textarea.ul{resize:vertical;min-height:96px;font:400 18px/1.5 var(--sans)}
 </style>
 <section class="sec" id="gasten">
   <div class="wrap">
-    <div class="gtop"><h2 class="h2" data-reveal>Wie er <em>komen</em>.</h2><div class="gnum rv"><div><b id="bigCount">0</b><span id="bigLabel">gasten bevestigd</span></div></div></div>
+    <div class="gtop"><h2 class="h2" data-reveal>Wie er <em>komen</em>.</h2><div class="gnum rv"><div><b id="bigCount">0</b><span id="bigLabel">gasten bevestigd</span><span class="split"><i class="s"></i><b id="bigSure">0</b> zeker<i class="m"></i><b id="bigMaybe">0</b> misschien</span></div></div></div>
     <div class="wall" id="wall"></div>
     <div class="legend rv"><span><i></i>Komt</span><span><i class="m"></i>Misschien</span></div>
     <p class="brought" id="brought"></p>
@@ -732,7 +735,7 @@ async function loadGuests(){
     const people = r.people || 0;
     const maybe = (r.guests || []).filter(g => g.status === "misschien").reduce((a, g) => a + (Number(g.count) || 1), 0), total = people + maybe;
     $("going").innerHTML = total ? `<b>${esc(total)}</b> ${total === 1 ? "gast heeft" : "gasten hebben"} al bevestigd` : "";
-    countUp($("bigCount"), total);
+    countUp($("bigCount"), total); countUp($("bigSure"), people); countUp($("bigMaybe"), maybe);
     $("bigLabel").textContent = total === 1 ? "gast bevestigd" : "gasten bevestigd";
     const b = r.bring || {}, bk = Object.keys(b).filter(k => b[k] > 0 && k !== "niets");
     takenTxt = bk.length ? bk.map(k => `${bringLabel(k)} (${b[k]}×)`).join(" · ") : "";
