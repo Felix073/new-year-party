@@ -338,7 +338,7 @@ textarea.ul{resize:vertical;min-height:96px;font:400 18px/1.5 var(--sans)}
 </style>
 <section class="sec" id="gasten">
   <div class="wrap">
-    <div class="gtop"><h2 class="h2" data-reveal>Wie er <em>komen</em>.</h2><div class="gnum rv"><div><b id="bigCount">0</b><span id="bigLabel">zeker</span></div><div class="maybe"><b id="bigMaybe">0</b><span>misschien</span></div></div></div>
+    <div class="gtop"><h2 class="h2" data-reveal>Wie er <em>komen</em>.</h2><div class="gnum rv"><div><b id="bigCount">0</b><span id="bigLabel">gasten bevestigd</span></div></div></div>
     <div class="wall" id="wall"></div>
     <div class="legend rv"><span><i></i>Komt</span><span><i class="m"></i>Misschien</span></div>
     <p class="brought" id="brought"></p>
@@ -730,11 +730,10 @@ async function loadGuests(){
   try {
     const r = await api("stats"); if (!r.ok) return;
     const people = r.people || 0;
-    const maybe = (r.guests || []).filter(g => g.status === "misschien").reduce((a, g) => a + (Number(g.count) || 1), 0);
-    $("going").innerHTML = people || maybe ? `<b>${esc(people)}</b> ${people === 1 ? "gast komt" : "gasten komen"} zeker, <b>${esc(maybe)}</b> misschien` : "";
-    countUp($("bigMaybe"), maybe);
-    countUp($("bigCount"), people);
-    $("bigLabel").textContent = "zeker";
+    const maybe = (r.guests || []).filter(g => g.status === "misschien").reduce((a, g) => a + (Number(g.count) || 1), 0), total = people + maybe;
+    $("going").innerHTML = total ? `<b>${esc(total)}</b> ${total === 1 ? "gast heeft" : "gasten hebben"} al bevestigd` : "";
+    countUp($("bigCount"), total);
+    $("bigLabel").textContent = total === 1 ? "gast bevestigd" : "gasten bevestigd";
     const b = r.bring || {}, bk = Object.keys(b).filter(k => b[k] > 0 && k !== "niets");
     takenTxt = bk.length ? bk.map(k => `${bringLabel(k)} (${b[k]}×)`).join(" · ") : "";
     $("taken").textContent = takenTxt ? "Al toegezegd: " + takenTxt : "";
