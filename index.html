@@ -395,6 +395,13 @@ footer a:hover{color:var(--cream)}
 .notif .row{display:flex;gap:8px;flex-wrap:wrap}
 .notif .btn{min-height:42px;padding:0 18px;font-size:14px}
 .notif [hidden]{display:none!important}
+.addg{display:grid;grid-template-columns:minmax(0,2fr) auto auto 90px auto;gap:10px;align-items:center;margin-bottom:28px}
+.addg input,.addg select{min-height:44px;background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 16px;color:var(--cream);font:400 15px var(--sans)}
+.addg select option{color:#000}
+.addg .seg{border-color:var(--line)}.addg .seg label{color:var(--mute);min-height:36px}.addg .seg input:checked+label{background:var(--champ);color:var(--ink)}
+.addg .btn{min-height:44px;padding:0 18px;font-size:14px}
+.addmsg{color:var(--mute);font-size:14px;margin:-18px 0 28px;min-height:1.2em}
+@media(max-width:760px){.addg{grid-template-columns:1fr 1fr}.addg input[type=text]{grid-column:1/-1}.addg .btn{grid-column:1/-1}}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:28px}
 .stat{padding:20px 20px 20px 0}
 .stat+.stat{padding-left:20px;border-left:1px solid var(--line)}
@@ -460,6 +467,15 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
     <p class="perr" id="pinErr"></p>
     <div id="dash" class="hidden" style="margin-top:32px">
       <div class="notif" id="notifBox"><div><b>Meldingen op je telefoon</b><span id="notifTxt">Even kijken…</span></div><div class="row"><button class="btn" type="button" id="notifBtn" hidden>Meldingen aanzetten</button><button class="btn ghost" type="button" id="notifTest" hidden>Testmelding</button></div></div>
+      <h3 class="ph3" style="margin:0 0 14px;font-size:26px">Gast toevoegen</h3>
+      <form class="addg" id="addForm" novalidate>
+        <input type="text" id="addName" maxlength="60" placeholder="Naam" aria-label="Naam gast">
+        <span class="seg" role="radiogroup" aria-label="Man of vrouw"><input type="radio" name="addG" id="addGm" value="m"><label for="addGm">Man</label><input type="radio" name="addG" id="addGv" value="v"><label for="addGv">Vrouw</label></span>
+        <select id="addStatus" aria-label="Status"><option value="ja">Komt</option><option value="misschien">Misschien</option><option value="nee">Komt niet</option></select>
+        <select id="addCount" aria-label="Aantal personen"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+        <button class="btn" type="submit" id="addBtn">Toevoegen</button>
+      </form>
+      <p class="addmsg" id="addMsg"></p>
       <div class="stats">
         <div class="stat main"><span class="label">Verwacht</span><b id="stExp">0</b><em>zeker + helft van misschien</em></div>
         <div class="stat"><span class="label">Zeker</span><b id="stYes">0</b><em id="stYesR"></em></div>
@@ -930,6 +946,24 @@ $("loginForm").addEventListener("submit", e => { e.preventDefault(); pin = $("pi
 document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
 $("q").addEventListener("input", render);
 $("refresh").onclick = loadList;
+$("addForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("addName").value.trim(), g = (document.querySelector("input[name=addG]:checked") || {}).value || "", st = $("addStatus").value, n = st === "nee" ? 0 : Number($("addCount").value);
+  if (!name) { $("addMsg").textContent = "Vul een naam in."; return; }
+  if (!g) { $("addMsg").textContent = "Kies Man of Vrouw."; return; }
+  if (blocked(name)) { $("addMsg").textContent = name + " staat op de blacklist."; return; }
+  $("addBtn").disabled = true; $("addMsg").textContent = "Toevoegen…";
+  try {
+    const id = "host-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const extra = Array.from({length: Math.max(0, n - 1)}, (_, i) => "Gast " + (i + 2) + " van " + name.split(" ")[0]);
+    const r = await api("save", {id, name, gender: g, status: st, count: n, extra, extraGender: extra.map(() => ""), bring: [], bringNote: "", note: ""});
+    if (!r.ok) throw new Error(r.error || "fout");
+    $("addMsg").textContent = `${name} is toegevoegd (${{ja:"komt", misschien:"misschien", nee:"komt niet"}[st]}).`;
+    $("addName").value = ""; document.querySelectorAll("input[name=addG]").forEach(x => x.checked = false); $("addCount").value = "1";
+    loadList(); shownKey = ""; loadGuests();
+  } catch(err) { $("addMsg").textContent = "Toevoegen lukte niet. Probeer het nog eens."; }
+  finally { $("addBtn").disabled = false; }
+});
 $("copy").onclick = async () => { try { await navigator.clipboard.writeText(reportText()); $("copy").textContent = "Gekopieerd"; } catch(e) { $("copy").textContent = "Kopiëren lukte niet"; } setTimeout(() => $("copy").textContent = "Kopieer rapport", 1800); };
 $("print").onclick = () => { try { window.print(); } catch(e){} };
 
